@@ -18,6 +18,8 @@ textarea:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.10)}
 .actions{display:flex;gap:10px;margin-top:12px}
 button{border:0;border-radius:10px;padding:11px 16px;background:#2563eb;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
 button:hover{background:#1d4ed8}
+#reset{background:#64748b}
+#reset:hover{background:#475569}
 button:active{transform:translateY(1px)}
 .result-title{font-weight:700;margin-bottom:10px}
 #result{white-space:pre-wrap;line-height:1.65;font-size:16px;word-break:break-word;min-height:24px}
@@ -35,6 +37,7 @@ button:active{transform:translateY(1px)}
     <textarea id="input" spellcheck="false" placeholder="Pega aquí el texto de la prescripción..."></textarea>
     <div class="actions">
       <button id="copy">Copiar resultado</button>
+      <button id="reset" type="button">Reiniciar</button>
     </div>
     <div class="status">El resultado se genera automáticamente.</div>
   </section>
@@ -51,6 +54,7 @@ button:active{transform:translateY(1px)}
 const input = document.getElementById("input");
 const result = document.getElementById("result");
 const copyButton = document.getElementById("copy");
+const resetButton = document.getElementById("reset");
 
 const MORPHOLOGIES = [
   { code:"caps", words:["capsula","capsulas","cápsula","cápsulas"] },
@@ -356,6 +360,12 @@ function processAll(){
 }
 
 input.addEventListener("input",processAll);
+
+resetButton.addEventListener("click",()=>{
+  input.value = "";
+  processAll();
+  input.focus();
+});
 
 copyButton.addEventListener("click",async()=>{
   const text = processAll();
