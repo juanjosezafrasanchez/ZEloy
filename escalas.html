@@ -87,6 +87,59 @@ button.secondary{background:#e8eef5;color:#26384d}
 <div class="notice"><strong>Interpretación ESC 2024:</strong> CHA₂DS₂-VA ≥2: anticoagulación oral recomendada en pacientes con FA clínica; puntuación 1: debe considerarse según valoración individual. La puntuación no sustituye la decisión clínica ni evalúa por sí sola el riesgo hemorrágico, las contraindicaciones, las preferencias del paciente o situaciones especiales. No indica anticoagulación en ausencia de fibrilación auricular clínica.</div>
 <p class="muted">Referencia: <a href="https://academic.oup.com/eurheartj/article/45/36/3314/7738779" target="_blank" rel="noopener">Guía ESC 2024 de fibrilación auricular</a>.</p>
 </section>
+
+<section class="card">
+<h2>3. HAS-BLED — Riesgo hemorrágico en fibrilación auricular</h2>
+<p class="muted">Identifica factores asociados a hemorragia mayor en pacientes con FA tratados con anticoagulación. Cada factor suma 1 punto; función renal y hepática, y fármacos y alcohol, puntúan por separado.</p>
+<div class="grid">
+<label class="item"><input type="checkbox" id="hb_htn">Hipertensión no controlada: PAS >160 mmHg (+1)</label>
+<label class="item"><input type="checkbox" id="hb_renal">Función renal alterada: diálisis crónica, trasplante renal o creatinina ≥200 μmol/L (≈2,3 mg/dL) (+1)</label>
+<label class="item"><input type="checkbox" id="hb_liver">Función hepática alterada: cirrosis o bilirrubina >2× LSN junto con enzimas hepáticas >3× LSN (+1)</label>
+<label class="item"><input type="checkbox" id="hb_stroke">Ictus previo (+1)</label>
+<label class="item"><input type="checkbox" id="hb_bleed">Hemorragia mayor previa o predisposición (p. ej., anemia o trombocitopenia grave) (+1)</label>
+<label class="item"><input type="checkbox" id="hb_inr">INR lábil: TTR <60 % en tratamiento con antagonista de vitamina K (+1)</label>
+<label class="item"><input type="checkbox" id="hb_age">Edad >65 años o fragilidad extrema (+1)</label>
+<label class="item"><input type="checkbox" id="hb_drugs">Antiagregante o AINE concomitante (+1)</label>
+<label class="item"><input type="checkbox" id="hb_alcohol">Consumo excesivo de alcohol (≥8 unidades/semana) (+1)</label>
+</div>
+<button id="calcHb" type="button">Calcular HAS-BLED</button><button id="resetHb" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite"><div class="muted">Puntuación HAS-BLED</div><div class="result" id="hbScore">—</div><strong id="hbAdvice">Completa los datos para calcular.</strong><p class="muted" id="hbDetail"></p></div>
+<div class="notice">Una puntuación ≥3 señala mayor riesgo y la necesidad de revisar y corregir factores modificables y vigilar más estrechamente. <strong>No es una contraindicación para anticoagular ni debe utilizarse para denegar anticoagulación.</strong> El INR lábil solo se puntúa en pacientes tratados con antagonistas de vitamina K; no se debe marcar en tratamiento con anticoagulantes directos ni antes de iniciar anticoagulación.</div>
+<p class="muted">Referencia: <a href="https://academic.oup.com/eurheartj/article/45/36/3314/7738779" target="_blank" rel="noopener">Guía ESC 2024 de fibrilación auricular y material suplementario (HAS-BLED)</a>.</p>
+</section>
+<section class="card">
+<h2>4. NEWS2 — Deterioro clínico y cribado de posible sepsis</h2>
+<p class="muted">Puntuación de alerta temprana basada en seis parámetros fisiológicos. En adultos hospitalizados con enfermedad aguda y sospecha de sepsis, la Surviving Sepsis Campaign 2026 recomienda NEWS/NEWS2, MEWS o SIRS por encima de qSOFA como herramienta única de cribado.</p>
+<div class="grid">
+<div class="field"><label for="n_rr">Frecuencia respiratoria (rpm)</label><input id="n_rr" type="number" min="1" max="80" placeholder="rpm"></div>
+<div class="field"><label for="n_spo2">SpO₂ (%)</label><input id="n_spo2" type="number" min="50" max="100" placeholder="%"></div>
+<div class="field"><label for="n_sbp">Presión arterial sistólica (mmHg)</label><input id="n_sbp" type="number" min="30" max="280" placeholder="mmHg"></div>
+<div class="field"><label for="n_hr">Frecuencia cardiaca (lpm)</label><input id="n_hr" type="number" min="20" max="250" placeholder="lpm"></div>
+<div class="field"><label for="n_temp">Temperatura (°C)</label><input id="n_temp" type="number" min="30" max="43" step="0.1" placeholder="°C"></div>
+<div class="field"><label for="n_conscious">Consciencia</label><select id="n_conscious"><option value="">Seleccionar…</option><option value="0">Alerta, sin confusión nueva</option><option value="3">Confusión nueva o responde a voz/dolor/no responde</option></select></div>
+<div class="field"><label for="n_o2">Oxígeno suplementario</label><select id="n_o2"><option value="">Seleccionar…</option><option value="0">No, aire ambiente</option><option value="2">Sí</option></select></div>
+<div class="field"><label for="n_scale">Escala de SpO₂</label><select id="n_scale"><option value="1">Escala 1 (habitual)</option><option value="2">Escala 2 (objetivo 88–92 %, solo si está indicada por profesional)</option></select></div>
+</div>
+<button id="calcNews" type="button">Calcular NEWS2</button><button id="resetNews" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite"><div class="muted">Puntuación NEWS2</div><div class="result" id="newsScore">—</div><strong id="newsAdvice">Introduce todos los parámetros para calcular.</strong><p class="muted" id="newsDetail"></p></div>
+<p class="muted">Orientación de respuesta RCP: 0–4, respuesta clínica según contexto; 5–6 o un parámetro individual con 3 puntos, revisión urgente; ≥7, respuesta de emergencia. Seguir siempre el sistema de respuesta y los umbrales del centro. NEWS2 no diagnostica ni descarta sepsis. No aplicar sin adaptación a embarazo, pediatría u otros grupos especiales.</p>
+<p class="muted">Escala 2 de SpO₂: utilizarla exclusivamente cuando exista indicación clínica documentada de objetivo 88–92 % (p. ej., insuficiencia respiratoria hipercápnica); no seleccionarla por defecto.</p>
+<p class="muted">Referencias: <a href="https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026" target="_blank" rel="noopener">Surviving Sepsis Campaign 2026</a> · <a href="https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/" target="_blank" rel="noopener">Royal College of Physicians — NEWS2</a> · <a href="https://www.nice.org.uk/guidance/ng253" target="_blank" rel="noopener">NICE NG253 (2024)</a>.</p>
+</section>
+<section class="card">
+<h2>5. qSOFA — Alerta rápida en posible infección</h2>
+<p class="muted">Tres variables clínicas; 1 punto cada una. No requiere analítica. Un resultado ≥2 en un paciente con sospecha de infección debe aumentar la preocupación clínica y motivar evaluación de disfunción orgánica.</p>
+<div class="grid">
+<label class="item"><input type="checkbox" id="q_rr">Frecuencia respiratoria ≥22/min (+1)</label>
+<label class="item"><input type="checkbox" id="q_sbp">Presión arterial sistólica ≤100 mmHg (+1)</label>
+<label class="item"><input type="checkbox" id="q_mental">Alteración del nivel de consciencia (+1)</label>
+</div>
+<button id="calcQ" type="button">Calcular qSOFA</button><button id="resetQ" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite"><div class="muted">Puntuación qSOFA</div><div class="result" id="qScore">—</div><strong id="qAdvice">Completa la valoración para calcular.</strong></div>
+<div class="notice"><strong>Advertencia:</strong> qSOFA no es una definición de sepsis ni una herramienta única de cribado. Su sensibilidad es insuficiente para descartar sepsis cuando es 0–1. La guía SSC 2026 recomienda NEWS/NEWS2, MEWS o SIRS antes que qSOFA como herramienta única de cribado hospitalario. Un qSOFA ≥2 es una señal de alarma, no una confirmación diagnóstica.</div>
+<p class="muted">Referencia: <a href="https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026" target="_blank" rel="noopener">Surviving Sepsis Campaign 2026</a>.</p>
+</section>
+
 <section class="card"><div class="notice"><strong>Importante:</strong> estas escalas son ayudas de estratificación, no decisiones terapéuticas automáticas. Valora el contexto clínico, la estabilidad, las preferencias del paciente y los protocolos vigentes. No sustituyen la evaluación médica.</div></section>
 </main>
 <script>
@@ -115,4 +168,29 @@ $('calcAf').addEventListener('click',()=>{
  $('afDetail').textContent='Reevaluar periódicamente el riesgo. Esta escala no determina el anticoagulante ni su dosis; comprobar función renal, edad, peso, interacciones y criterios específicos de cada fármaco.';
 });
 $('resetAf').addEventListener('click',()=>{['hf','htn','dm','stroke','vascular'].forEach(id=>$(id).checked=false);document.querySelector('input[name="ageaf"][value="0"]').checked=true;$('vaScore').textContent='—';$('afAdvice').textContent='Completa los datos para calcular.';$('afDetail').textContent='';});
+
+$('calcHb').addEventListener('click',()=>{const ids=['hb_htn','hb_renal','hb_liver','hb_stroke','hb_bleed','hb_inr','hb_age','hb_drugs','hb_alcohol'];const score=ids.reduce((s,id)=>s+($(id).checked?1:0),0);$('hbScore').textContent=score+' puntos';$('hbAdvice').textContent=score>=3?'≥3 puntos: riesgo hemorrágico elevado; revisar factores modificables y aumentar la vigilancia.':score>=1?'0–2 puntos: no alcanza el umbral habitual de alto riesgo (interpretar en contexto).':'0 puntos: sin factores HAS-BLED seleccionados.';$('hbDetail').textContent='Puntuación máxima 9. La escala no decide por sí sola si se anticoagula ni sustituye la revisión clínica.';});
+$('resetHb').addEventListener('click',()=>{['hb_htn','hb_renal','hb_liver','hb_stroke','hb_bleed','hb_inr','hb_age','hb_drugs','hb_alcohol'].forEach(id=>$(id).checked=false);$('hbScore').textContent='—';$('hbAdvice').textContent='Completa los datos para calcular.';$('hbDetail').textContent='';});
+$('calcQ').addEventListener('click',()=>{const score=['q_rr','q_sbp','q_mental'].reduce((s,id)=>s+($(id).checked?1:0),0);$('qScore').textContent=score+' / 3';$('qAdvice').textContent=score>=2?'qSOFA ≥2: señal de alarma en contexto de infección; evaluar urgentemente disfunción orgánica y gravedad.': 'qSOFA 0–1: no descarta sepsis. Mantener valoración clínica y utilizar una herramienta de cribado más sensible, como NEWS2, según protocolo.';});
+$('resetQ').addEventListener('click',()=>{['q_rr','q_sbp','q_mental'].forEach(id=>$(id).checked=false);$('qScore').textContent='—';$('qAdvice').textContent='Completa la valoración para calcular.';});
+$('calcNews').addEventListener('click',()=>{
+ const ids=['n_rr','n_spo2','n_sbp','n_hr','n_temp'];const vals=ids.map(id=>$(id).value);
+ if(vals.some(v=>v==='')||$('n_conscious').value===''||$('n_o2').value===''){$('newsScore').textContent='—';$('newsAdvice').textContent='Completa todos los parámetros antes de calcular.';$('newsDetail').textContent='No se deben interpretar variables ausentes como normales.';return;}
+ const [rr,spo2,sbp,hr,temp]=vals.map(Number);if(!Number.isFinite(rr)||!Number.isFinite(spo2)||!Number.isFinite(sbp)||!Number.isFinite(hr)||!Number.isFinite(temp)||rr<=0||spo2<50||spo2>100||sbp<=0||hr<=0||temp<30||temp>43){$('newsScore').textContent='—';$('newsAdvice').textContent='Revisa los valores introducidos.';$('newsDetail').textContent='';return;}
+ let s=0;
+ s+=rr<=8||rr>=25?3:rr<=11?1:rr<=20?0:2;
+ const scale=$('n_scale').value,oxygen=$('n_o2').value==='2';
+ if(scale==='1'){s+=spo2<=91?3:spo2<=93?2:spo2<=95?1:0;}
+ else{s+=spo2<=83?3:spo2<=85?2:spo2<=87?1:spo2<=92?0:spo2<=94?(oxygen?1:0):spo2<=96?(oxygen?2:0):(oxygen?3:0);}
+ s+=Number($('n_o2').value);
+ s+=sbp<=90?3:sbp<=100?2:sbp<=110?1:sbp>=220?3:0;
+ s+=hr<=40?3:hr<=50?1:hr<=90?0:hr<=110?1:hr<=130?2:3;
+ s+=temp<=35?3:temp<=36?1:temp<=38?0:temp<=39?1:2;
+ s+=Number($('n_conscious').value);
+ $('newsScore').textContent=s+' puntos';
+ $('newsAdvice').textContent=s>=7?'NEWS2 ≥7: respuesta de emergencia según protocolo local.':s>=5?'NEWS2 5–6: revisión clínica urgente según protocolo.':'NEWS2 0–4: interpretar con juicio clínico y evolución; no excluye sepsis.';
+ $('newsDetail').textContent='Revisar también si cualquier parámetro individual puntúa 3 (requiere revisión urgente). Total incluye '+(oxygen?'oxígeno suplementario (+2).':'aire ambiente (0 por oxígeno).')+' NEWS2 es una alerta de deterioro, no un diagnóstico de sepsis.';
+});
+$('resetNews').addEventListener('click',()=>{['n_rr','n_spo2','n_sbp','n_hr','n_temp'].forEach(id=>$(id).value='');$('n_conscious').value='';$('n_o2').value='';$('n_scale').value='1';$('newsScore').textContent='—';$('newsAdvice').textContent='Introduce todos los parámetros para calcular.';$('newsDetail').textContent='';});
+
 </script></body></html>
