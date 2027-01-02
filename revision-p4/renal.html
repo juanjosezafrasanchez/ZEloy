@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f6fa">
+<title>Ajuste renal | MedUrg ZEloy</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#17283b;background:#f3f6fa}
+*{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:0 auto;padding:20px 14px}
+h1{font-size:25px;margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}h3{font-size:16px;margin:18px 0 8px}
+.card{background:#fff;border:1px solid #e1e7ef;border-radius:15px;padding:17px;margin-bottom:14px;box-shadow:0 2px 9px #10233f0a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}
+input,select{width:100%;padding:11px;border:1px solid #b8c5d5;border-radius:9px;font-size:16px;background:#fff;color:#17283b}
+button{border:0;border-radius:9px;background:#1d5e9e;color:white;font-weight:700;padding:11px 15px;font-size:14px;cursor:pointer;margin:8px 8px 0 0}
+button.secondary{background:#e8eef5;color:#26384d}button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid #2b81cc;outline-offset:2px}
+.result{font-size:32px;font-weight:800;color:#164e80;margin:5px 0;font-variant-numeric:tabular-nums}
+.muted{color:#4d5c70;font-size:13px;line-height:1.55}.notice{background:#fff8e8;border:1px solid #e7c77f;border-radius:10px;padding:12px;color:#664b18;font-size:13px;line-height:1.55}
+.alert{color:#a12719;font-size:13px;font-weight:600;line-height:1.5;margin:8px 0}
+.searchrow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.empty{border:1px dashed #cbd5e1;border-radius:10px;padding:14px;color:#475467;font-size:13px;line-height:1.5}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.5}caption{text-align:left;font-weight:700;margin-bottom:7px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid #e1e7ef;vertical-align:top}thead th{background:#eef3f8}.match{background:#e6f0fb;outline:1px solid #447ab1;outline-offset:-1px}
+.smalltitle{font-size:13px;font-weight:700;color:#315d89;letter-spacing:.02em}
+.status{background:#eef3f8;border-radius:9px;padding:12px;font-size:13px;margin-top:12px;line-height:1.5}
+a{color:#145c9e;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:560px){.grid,.searchrow{grid-template-columns:1fr}main{padding:15px 10px}.card{padding:14px}.result{font-size:29px}}
+</style></head>
+<body><main>
+<h1>Ajuste renal · Vía intravenosa</h1>
+<p class="notice"><strong>Versión de revisión documental · No validada para uso asistencial.</strong> Las fichas son extractos contrastados de CIMA, pendientes de validación clínica independiente. No se prescribe ni calcula una dosis individual. No introducir datos identificativos.</p>
+<section class="card" aria-labelledby="calcHeading">
+<h2 id="calcHeading">1. Aclaramiento de creatinina (adultos)</h2>
+<div class="grid">
+<div><label for="age">Edad (años)</label><input id="age" type="text" inputmode="numeric" placeholder="72" autocomplete="off"></div>
+<div><label for="sex">Sexo utilizado por la fórmula clásica</label><select id="sex"><option value="">Seleccionar…</option><option value="m">Varón</option><option value="f">Mujer</option></select></div>
+<div><label for="weight">Peso elegido para Cockcroft–Gault (kg)</label><input id="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="70"></div>
+<div><label for="creat">Creatinina sérica (mg/dL)</label><input id="creat" type="text" inputmode="decimal" autocomplete="off" placeholder="1,4"></div>
+</div>
+<p class="muted">Selecciona clínicamente peso real, ideal o ajustado. El resultado es un CrCl absoluto estimado (mL/min), no una TFGe ni un CrCl normalizado. </p>
+<button id="calc" type="button">Calcular aclaramiento</button><button id="reset" class="secondary" type="button">Borrar todos los datos</button>
+<p id="status" class="alert" role="alert"></p>
+<div aria-live="polite">
+<div class="muted">Aclaramiento estimado (Cockcroft–Gault)</div><div class="result" id="value">— mL/min</div>
+<div class="muted" id="formula">Introduce los datos para realizar el cálculo.</div>
+</div>
+</section>
+<section class="card" aria-labelledby="consultHeading">
+<h2 id="consultHeading">2. Consulta de antibióticos intravenosos</h2>
+<div class="searchrow">
+<div><label for="drug">Principio activo o marca documentada</label><input id="drug" type="search" autocomplete="off" placeholder="Ej. cefuroxima"></div>
+
+</div>
+<p id="searchStatus" class="muted" aria-live="polite">Escribe al menos tres caracteres. Sólo se muestran presentaciones intravenosas documentadas.</p>
+<label for="product">Presentación exacta</label>
+<select id="product" disabled><option value="">Seleccionar presentación…</option></select>
+<p class="muted">Elegir explícitamente el producto. Las concentraciones y marcas no documentadas no generan resultados equivalentes.</p>
+<div id="drugResult" class="empty" aria-live="polite">Selecciona una presentación para consultar la ficha.</div>
+</section>
+<section class="card" id="context" hidden aria-labelledby="contextHeading">
+<h2 id="contextHeading">3. Comparación del rango renal documental</h2>
+<p class="muted">Opcional y solo para revisión técnica: localiza la fila del documento, no una pauta individual. No se aplican reglas de insuficiencia renal estable a LRA o diálisis.</p>
+<div class="grid">
+<div><label for="renalState">Situación renal</label><select id="renalState"><option value="">Seleccionar…</option><option value="stable">Estable, sin diálisis</option><option value="aki">Lesión renal aguda / creatinina inestable</option><option value="hd">Hemodiálisis</option><option value="pd">Diálisis peritoneal</option><option value="crrt">Terapia renal sustitutiva continua</option><option value="other">Otra / no conocida</option></select></div>
+<div id="weightGroup" hidden><label for="actualWeight">Peso real (kg), para el grupo posológico</label><input id="actualWeight" type="text" inputmode="decimal" autocomplete="off"></div>
+<div id="hepaticGroup" hidden><label for="hepatic">Función hepática</label><select id="hepatic"><option value="">Seleccionar…</option><option value="preserved">Conservada</option><option value="altered">Alterada o no conocida</option></select></div>
+<div><label for="metric">Métrica para comparar</label><select id="metric"><option value="">Seleccionar…</option><option value="crcl_absoluto">CrCl absoluto (mL/min) calculado arriba</option><option value="crcl_normalizado">CrCl normalizado (mL/min/1,73 m²) documentado</option><option value="egfr">TFGe normalizada (no intercambiable)</option></select></div>
+<div id="normalizedGroup" hidden><label for="normalized">CrCl normalizado documentado (mL/min/1,73 m²)</label><input id="normalized" type="text" inputmode="decimal" autocomplete="off"><p class="muted">No introducir una TFGe en este campo.</p></div>
+
+</div>
+<button id="compare" type="button">Comprobar rango documental</button>
+<div id="comparison" class="status" aria-live="polite">Sin comparación.</div>
+</section>
+<section class="card notice"><strong>Seguridad clínica</strong><p>El cálculo puede no ser fiable cuando la creatinina no está en equilibrio, durante el embarazo, en extremos de composición corporal o con tratamiento renal sustitutivo. No utilizar esta copia para indicar dosis. La fuente original, el protocolo local y una revisión clínica prevalecen.</p></section>
+</main>
+<script src="js/renal-catalog.js"></script>
+<script src="js/renal-engine.js"></script>
+<script src="js/renal-ui.js"></script>
+</body></html>

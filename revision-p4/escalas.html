@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f6fa"><title>Escalas clínicas | MedUrg ZEloy</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#17202a;background:#f3f6fa}
+*{box-sizing:border-box}body{margin:0}main{max-width:950px;margin:0 auto;padding:18px 12px}
+h1{font-size:25px;margin:0 0 5px}.sub{color:#667085;font-size:14px;margin-bottom:16px}
+.card{background:#fff;border:1px solid #e1e7ef;border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 8px}h3{font-size:15px;margin:16px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label.item{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.4;padding:8px 0;border-bottom:1px solid #edf0f4}
+input[type=checkbox],input[type=radio]{margin-top:3px;accent-color:#1d5e9e}
+input[type=number],select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
+.field label{display:block;font-weight:650;font-size:13px;margin-bottom:5px}
+button{border:0;border-radius:9px;background:#1d5e9e;color:#fff;font-weight:700;padding:11px 15px;font-size:14px;cursor:pointer;margin:12px 8px 0 0}
+button.secondary{background:#e8eef5;color:#26384d}
+.result{font-size:29px;font-weight:800;color:#164e80;margin:7px 0}
+.muted{color:#667085;font-size:13px;line-height:1.5}
+.notice{background:#fff8e8;border:1px solid #f1d59a;border-radius:10px;padding:12px;color:#684b13;font-size:13px;line-height:1.5}
+.output{background:#f4f8fc;border-radius:10px;padding:12px;margin-top:12px}
+.hidden{display:none}a{color:#145c9e}
+@media(max-width:600px){.grid{grid-template-columns:1fr}main{padding:14px 9px}}
+</style></head><body><main>
+<h1>Escalas clínicas</h1><div class="sub">Calculadoras de apoyo a la valoración clínica</div>
+<section class="card">
+<h2>1. FINE / PSI — Neumonía adquirida en la comunidad</h2>
+<p class="muted">Pneumonia Severity Index (PSI). Introduce las variables disponibles. La puntuación y la clase de riesgo se calculan con los criterios clásicos de Fine.</p>
+<div class="grid">
+<div class="field"><label for="age">Edad (años)</label><input id="age" type="number" min="18" max="120" placeholder="Edad"></div>
+<div class="field"><label>Sexo para la puntuación original</label><select id="sex"><option value="m">Varón</option><option value="f">Mujer (edad −10)</option></select></div>
+</div>
+<h3>Antecedentes y residencia</h3>
+<div class="grid">
+<label class="item"><input type="checkbox" id="nursing">Residencia sociosanitaria (+10)</label>
+<label class="item"><input type="checkbox" id="cancer">Enfermedad neoplásica (+30)</label>
+<label class="item"><input type="checkbox" id="liver">Enfermedad hepática (+20)</label>
+<label class="item"><input type="checkbox" id="chf">Insuficiencia cardiaca (+10)</label>
+<label class="item"><input type="checkbox" id="cva">Enfermedad cerebrovascular (+10)</label>
+<label class="item"><input type="checkbox" id="renal">Enfermedad renal (+10)</label>
+</div>
+<h3>Exploración y constantes</h3>
+<div class="grid">
+<label class="item"><input type="checkbox" id="mental">Alteración del estado mental (+20)</label>
+<label class="item"><input type="checkbox" id="rr">Frecuencia respiratoria ≥30/min (+20)</label>
+<label class="item"><input type="checkbox" id="sbp">Presión arterial sistólica <90 mmHg (+20)</label>
+<label class="item"><input type="checkbox" id="temp">Temperatura <35 °C o ≥40 °C (+15)</label>
+<label class="item"><input type="checkbox" id="pulse">Pulso ≥125/min (+10)</label>
+<label class="item"><input type="checkbox" id="effusion">Derrame pleural (+10)</label>
+</div>
+<h3>Analítica / gasometría</h3>
+<div class="grid">
+<label class="item"><input type="checkbox" id="ph">pH arterial <7,35 (+30)</label>
+<label class="item"><input type="checkbox" id="bun">Urea nitrogenada (BUN) ≥30 mg/dL (+20)</label>
+<label class="item"><input type="checkbox" id="na">Sodio <130 mmol/L (+20)</label>
+<label class="item"><input type="checkbox" id="glucose">Glucosa ≥250 mg/dL (+10)</label>
+<label class="item"><input type="checkbox" id="hct">Hematocrito <30 % (+10)</label>
+<label class="item"><input type="checkbox" id="pao2">PaO₂ <60 mmHg o saturación O₂ <90 % (+10)</label>
+</div>
+<button id="calcPsi" type="button">Calcular FINE / PSI</button><button id="resetPsi" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite"><div class="muted">Puntuación total</div><div class="result" id="psiScore">—</div><strong id="psiClass">Completa los datos para calcular.</strong><p class="muted" id="psiAdvice"></p></div>
+<p class="muted">La clase I requiere aplicar el algoritmo original de identificación de pacientes de muy bajo riesgo; no debe asignarse únicamente por tener una suma baja. Esta calculadora usa la suma de puntos para clases II–V. Si no se dispone de una variable, no la marques como negativa: completa la valoración antes de interpretar el resultado.</p>
+<p class="muted">Referencia: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7128950/" target="_blank" rel="noopener">Guía SEPAR de neumonía adquirida en la comunidad (tabla de Fine)</a>.</p>
+</section>
+<section class="card">
+<h2>2. CHA₂DS₂-VA — Fibrilación auricular</h2>
+<p class="muted">La ESC 2024 recomienda CHA₂DS₂-VA para orientar la decisión de anticoagulación en fibrilación auricular clínica. No incluye el sexo como variable de puntuación.</p>
+<div class="grid">
+<label class="item"><input type="checkbox" id="hf">Insuficiencia cardiaca (cualquier fracción de eyección) o FEVI ≤40 %, aunque sea asintomática (+1)</label>
+<label class="item"><input type="checkbox" id="htn">Hipertensión arterial (diagnóstico o tratamiento antihipertensivo) (+1)</label>
+<label class="item"><input type="checkbox" id="dm">Diabetes mellitus (+1)</label>
+<label class="item"><input type="checkbox" id="stroke">Ictus, AIT o tromboembolismo arterial previo (+2)</label>
+<label class="item"><input type="checkbox" id="vascular">Enfermedad vascular: infarto, enfermedad coronaria, revascularización o enfermedad arterial periférica / placa aórtica compleja (+1)</label>
+</div>
+<h3>Edad</h3>
+<div class="grid">
+<label class="item"><input type="radio" name="ageaf" value="0" checked>Menor de 65 años (0)</label>
+<label class="item"><input type="radio" name="ageaf" value="1">65–74 años (+1)</label>
+<label class="item"><input type="radio" name="ageaf" value="2">75 años o más (+2)</label>
+</div>
+
+<button id="calcAf" type="button">Calcular puntuaciones</button><button id="resetAf" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite">
+<div class="muted">Puntuación CHA₂DS₂-VA</div><div class="result" id="vaScore">—</div>
+<strong id="afAdvice">Completa los datos para calcular.</strong>
+<p class="muted" id="afDetail"></p>
+</div>
+<div class="notice"><strong>Interpretación ESC 2024:</strong> CHA₂DS₂-VA ≥2: anticoagulación oral recomendada en pacientes con FA clínica; puntuación 1: debe considerarse según valoración individual. La puntuación no sustituye la decisión clínica ni evalúa por sí sola el riesgo hemorrágico, las contraindicaciones, las preferencias del paciente o situaciones especiales. No indica anticoagulación en ausencia de fibrilación auricular clínica.</div>
+<p class="muted">Referencia: <a href="https://academic.oup.com/eurheartj/article/45/36/3314/7738779" target="_blank" rel="noopener">Guía ESC 2024 de fibrilación auricular</a>.</p>
+</section>
+
+<section class="card">
+<h2>3. HAS-BLED — Riesgo hemorrágico en fibrilación auricular</h2>
+<p class="muted">Identifica factores asociados a hemorragia mayor en pacientes con FA tratados con anticoagulación. Cada factor suma 1 punto; función renal y hepática, y fármacos y alcohol, puntúan por separado.</p>
+<div class="grid">
+<label class="item"><input type="checkbox" id="hb_htn">Hipertensión no controlada: PAS >160 mmHg (+1)</label>
+<label class="item"><input type="checkbox" id="hb_renal">Función renal alterada: diálisis crónica, trasplante renal o creatinina ≥200 μmol/L (≈2,3 mg/dL) (+1)</label>
+<label class="item"><input type="checkbox" id="hb_liver">Función hepática alterada: cirrosis o bilirrubina >2× LSN junto con enzimas hepáticas >3× LSN (+1)</label>
+<label class="item"><input type="checkbox" id="hb_stroke">Ictus previo (+1)</label>
+<label class="item"><input type="checkbox" id="hb_bleed">Hemorragia mayor previa o predisposición (p. ej., anemia o trombocitopenia grave) (+1)</label>
+<label class="item"><input type="checkbox" id="hb_inr">INR lábil: TTR <60 % en tratamiento con antagonista de vitamina K (+1)</label>
+<label class="item"><input type="checkbox" id="hb_age">Edad >65 años o fragilidad extrema (+1)</label>
+<label class="item"><input type="checkbox" id="hb_drugs">Antiagregante o AINE concomitante (+1)</label>
+<label class="item"><input type="checkbox" id="hb_alcohol">Consumo excesivo de alcohol (≥8 unidades/semana) (+1)</label>
+</div>
+<button id="calcHb" type="button">Calcular HAS-BLED</button><button id="resetHb" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite"><div class="muted">Puntuación HAS-BLED</div><div class="result" id="hbScore">—</div><strong id="hbAdvice">Completa los datos para calcular.</strong><p class="muted" id="hbDetail"></p></div>
+<div class="notice">Una puntuación ≥3 señala mayor riesgo y la necesidad de revisar y corregir factores modificables y vigilar más estrechamente. <strong>No es una contraindicación para anticoagular ni debe utilizarse para denegar anticoagulación.</strong> El INR lábil solo se puntúa en pacientes tratados con antagonistas de vitamina K; no se debe marcar en tratamiento con anticoagulantes directos ni antes de iniciar anticoagulación.</div>
+<p class="muted">Referencia: <a href="https://academic.oup.com/eurheartj/article/45/36/3314/7738779" target="_blank" rel="noopener">Guía ESC 2024 de fibrilación auricular y material suplementario (HAS-BLED)</a>.</p>
+</section>
+<section class="card">
+<h2>4. NEWS2 — Deterioro clínico y cribado de posible sepsis</h2>
+<p class="muted">Puntuación de alerta temprana basada en seis parámetros fisiológicos. En adultos hospitalizados con enfermedad aguda y sospecha de sepsis, la Surviving Sepsis Campaign 2026 recomienda NEWS/NEWS2, MEWS o SIRS por encima de qSOFA como herramienta única de cribado.</p>
+<div class="grid">
+<div class="field"><label for="n_rr">Frecuencia respiratoria (rpm)</label><input id="n_rr" type="number" min="1" max="80" placeholder="rpm"></div>
+<div class="field"><label for="n_spo2">SpO₂ (%)</label><input id="n_spo2" type="number" min="50" max="100" placeholder="%"></div>
+<div class="field"><label for="n_sbp">Presión arterial sistólica (mmHg)</label><input id="n_sbp" type="number" min="30" max="280" placeholder="mmHg"></div>
+<div class="field"><label for="n_hr">Frecuencia cardiaca (lpm)</label><input id="n_hr" type="number" min="20" max="250" placeholder="lpm"></div>
+<div class="field"><label for="n_temp">Temperatura (°C)</label><input id="n_temp" type="number" min="30" max="43" step="0.1" placeholder="°C"></div>
+<div class="field"><label for="n_conscious">Consciencia</label><select id="n_conscious"><option value="">Seleccionar…</option><option value="0">Alerta, sin confusión nueva</option><option value="3">Confusión nueva o responde a voz/dolor/no responde</option></select></div>
+<div class="field"><label for="n_o2">Oxígeno suplementario</label><select id="n_o2"><option value="">Seleccionar…</option><option value="0">No, aire ambiente</option><option value="2">Sí</option></select></div>
+<div class="field"><label for="n_scale">Escala de SpO₂</label><select id="n_scale"><option value="1">Escala 1 (habitual)</option><option value="2">Escala 2 (objetivo 88–92 %, solo si está indicada por profesional)</option></select></div>
+</div>
+<button id="calcNews" type="button">Calcular NEWS2</button><button id="resetNews" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite"><div class="muted">Puntuación NEWS2</div><div class="result" id="newsScore">—</div><strong id="newsAdvice">Introduce todos los parámetros para calcular.</strong><p class="muted" id="newsDetail"></p></div>
+<p class="muted">Orientación de respuesta RCP: 0–4, respuesta clínica según contexto; 5–6 o un parámetro individual con 3 puntos, revisión urgente; ≥7, respuesta de emergencia. Seguir siempre el sistema de respuesta y los umbrales del centro. NEWS2 no diagnostica ni descarta sepsis. No aplicar sin adaptación a embarazo, pediatría u otros grupos especiales.</p>
+<p class="muted">Escala 2 de SpO₂: utilizarla exclusivamente cuando exista indicación clínica documentada de objetivo 88–92 % (p. ej., insuficiencia respiratoria hipercápnica); no seleccionarla por defecto.</p>
+<p class="muted">Referencias: <a href="https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026" target="_blank" rel="noopener">Surviving Sepsis Campaign 2026</a> · <a href="https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/" target="_blank" rel="noopener">Royal College of Physicians — NEWS2</a> · <a href="https://www.nice.org.uk/guidance/ng253" target="_blank" rel="noopener">NICE NG253 (2024)</a>.</p>
+</section>
+<section class="card">
+<h2>5. qSOFA — Alerta rápida en posible infección</h2>
+<p class="muted">Tres variables clínicas; 1 punto cada una. No requiere analítica. Un resultado ≥2 en un paciente con sospecha de infección debe aumentar la preocupación clínica y motivar evaluación de disfunción orgánica.</p>
+<div class="grid">
+<label class="item"><input type="checkbox" id="q_rr">Frecuencia respiratoria ≥22/min (+1)</label>
+<label class="item"><input type="checkbox" id="q_sbp">Presión arterial sistólica ≤100 mmHg (+1)</label>
+<label class="item"><input type="checkbox" id="q_mental">Alteración del nivel de consciencia (+1)</label>
+</div>
+<button id="calcQ" type="button">Calcular qSOFA</button><button id="resetQ" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite"><div class="muted">Puntuación qSOFA</div><div class="result" id="qScore">—</div><strong id="qAdvice">Completa la valoración para calcular.</strong></div>
+<div class="notice"><strong>Advertencia:</strong> qSOFA no es una definición de sepsis ni una herramienta única de cribado. Su sensibilidad es insuficiente para descartar sepsis cuando es 0–1. La guía SSC 2026 recomienda NEWS/NEWS2, MEWS o SIRS antes que qSOFA como herramienta única de cribado hospitalario. Un qSOFA ≥2 es una señal de alarma, no una confirmación diagnóstica.</div>
+<p class="muted">Referencia: <a href="https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026" target="_blank" rel="noopener">Surviving Sepsis Campaign 2026</a>.</p>
+</section>
+
+
+<section class="card">
+<h2>6. CURB-65 — Gravedad de neumonía adquirida en la comunidad</h2>
+<p class="muted">Escala de mortalidad a 30 días para adultos con neumonía adquirida en la comunidad. NICE recomienda CURB-65 en el ámbito hospitalario; en atención primaria se utiliza CRB-65, que no incluye urea.</p>
+<div class="grid">
+<label class="item"><input type="checkbox" id="c_conf">Confusión nueva (desorientación o AMT ≤8) (+1)</label>
+<div class="field"><label for="c_urea">Urea sérica (mmol/L)</label><input id="c_urea" type="number" min="0" max="100" step="0.1" placeholder="mmol/L"></div>
+<div class="field"><label for="c_rr">Frecuencia respiratoria (rpm)</label><input id="c_rr" type="number" min="1" max="100" placeholder="rpm"></div>
+<div class="field"><label for="c_sbp">Presión arterial sistólica (mmHg)</label><input id="c_sbp" type="number" min="30" max="300" placeholder="mmHg"></div>
+<div class="field"><label for="c_dbp">Presión arterial diastólica (mmHg)</label><input id="c_dbp" type="number" min="10" max="200" placeholder="mmHg"></div>
+<div class="field"><label for="c_age">Edad (años)</label><input id="c_age" type="number" min="18" max="120" placeholder="años"></div>
+</div>
+<button id="calcCurb" type="button">Calcular CURB-65</button><button id="resetCurb" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite"><div class="muted">Puntuación CURB-65</div><div class="result" id="curbScore">—</div><strong id="curbAdvice">Completa todos los datos para calcular.</strong><p class="muted" id="curbDetail"></p></div>
+<p class="muted">Interpretación NICE: 0–1 bajo riesgo (&lt;3 %); 2 riesgo intermedio (3–15 %); 3–5 alto riesgo (&gt;15 %). Son estimaciones poblacionales de mortalidad a 30 días, no probabilidades individuales ni criterios automáticos de alta/ingreso. Integrar comorbilidad, oxigenación, estabilidad, situación funcional y juicio clínico. No utilizar CURB-65 para otras infecciones.</p>
+<p class="muted">Referencia: <a href="https://www.nice.org.uk/guidance/ng250" target="_blank" rel="noopener">NICE NG250 (2025), recomendaciones 1.2.1 y 1.2.7</a> · <a href="https://www.nice.org.uk/guidance/qs110/resources/pneumonia-in-adults-pdf-75545291391685" target="_blank" rel="noopener">NICE QS110, criterios y estratificación</a>.</p>
+</section>
+<section class="card">
+<h2>7. Wells de TEP — Probabilidad clínica de embolia pulmonar</h2>
+<p class="muted">Versión de dos niveles utilizada por NICE: TEP probable si puntuación &gt;4; TEP improbable si ≤4. Introduce los hallazgos clínicos evaluados.</p>
+<div class="grid">
+<label class="item"><input type="checkbox" id="w_dvt">Signos clínicos de TVP (hinchazón de pierna y dolor a la palpación del sistema venoso profundo) (+3)</label>
+<label class="item"><input type="checkbox" id="w_alt">TEP es más probable que un diagnóstico alternativo (+3)</label>
+<label class="item"><input type="checkbox" id="w_hr">Frecuencia cardiaca &gt;100 lpm (+1,5)</label>
+<label class="item"><input type="checkbox" id="w_immob">Inmovilización ≥3 días o cirugía en las últimas 4 semanas (+1,5)</label>
+<label class="item"><input type="checkbox" id="w_prev">TVP o TEP previo (+1,5)</label>
+<label class="item"><input type="checkbox" id="w_hemo">Hemoptisis (+1)</label>
+<label class="item"><input type="checkbox" id="w_cancer">Neoplasia activa: tratamiento en curso, en los últimos 6 meses o paliativo (+1)</label>
+</div>
+<button id="calcWells" type="button">Calcular Wells TEP</button><button id="resetWells" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite"><div class="muted">Puntuación Wells TEP</div><div class="result" id="wellsScore">—</div><strong id="wellsAdvice">Completa la valoración para calcular.</strong><p class="muted" id="wellsDetail"></p></div>
+<div class="notice"><strong>Conducta orientativa según NICE NG158:</strong> TEP probable (&gt;4): avanzar a imagen urgente (habitualmente angio-TC pulmonar; valorar alternativas si procede). TEP improbable (≤4): determinar dímero D, con ajuste por edad cuando corresponda. Si la prueba indicada no puede realizarse inmediatamente, seguir el protocolo de anticoagulación terapéutica provisional y evaluación urgente. La puntuación no diagnostica ni excluye por sí sola TEP y no sustituye el algoritmo diagnóstico completo.</div>
+<p class="muted">Referencia: <a href="https://www.nice.org.uk/guidance/ng158" target="_blank" rel="noopener">NICE NG158 — enfermedad tromboembólica venosa, diagnóstico y manejo</a> · <a href="https://www.nice.org.uk/guidance/ng158/resources/visual-summary-pdf-11193380893" target="_blank" rel="noopener">Resumen visual del algoritmo de TEP</a>.</p>
+</section>
+<section class="card">
+<h2>8. Glasgow-Blatchford (GBS) — Hemorragia digestiva alta</h2>
+<p class="muted">Estratifica el riesgo de necesitar intervención (transfusión, tratamiento endoscópico o cirugía) en pacientes con hemorragia digestiva alta antes de la endoscopia. Introduce urea en mmol/L y hemoglobina en g/dL.</p>
+<div class="grid">
+<div class="field"><label for="g_urea">Urea sérica (mmol/L)</label><input id="g_urea" type="number" min="0" max="100" step="0.1" placeholder="mmol/L"></div>
+<div class="field"><label for="g_hb">Hemoglobina (g/dL)</label><input id="g_hb" type="number" min="0" max="30" step="0.1" placeholder="g/dL"></div>
+<div class="field"><label for="g_sex">Sexo para umbrales de hemoglobina</label><select id="g_sex"><option value="">Seleccionar…</option><option value="m">Varón</option><option value="f">Mujer</option></select></div>
+<div class="field"><label for="g_sbp">Presión arterial sistólica (mmHg)</label><input id="g_sbp" type="number" min="20" max="300" placeholder="mmHg"></div>
+<div class="field"><label for="g_hr">Frecuencia cardiaca (lpm)</label><input id="g_hr" type="number" min="20" max="250" placeholder="lpm"></div>
+</div>
+<h3>Otros factores</h3>
+<div class="grid">
+<label class="item"><input type="checkbox" id="g_melena">Melena (+1)</label>
+<label class="item"><input type="checkbox" id="g_syncope">Síncope (+2)</label>
+<label class="item"><input type="checkbox" id="g_liver">Enfermedad hepática (+2)</label>
+<label class="item"><input type="checkbox" id="g_hf">Insuficiencia cardiaca (+2)</label>
+</div>
+<button id="calcGbs" type="button">Calcular Glasgow-Blatchford</button><button id="resetGbs" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite"><div class="muted">Puntuación GBS</div><div class="result" id="gbsScore">—</div><strong id="gbsAdvice">Completa todos los datos para calcular.</strong><p class="muted" id="gbsDetail"></p></div>
+<div class="notice">GBS 0–1 identifica un grupo de muy bajo riesgo que puede ser candidato a manejo ambulatorio con endoscopia precoz, <strong>solo si</strong> la valoración clínica confirma estabilidad y no existen otros motivos de ingreso ni barreras para seguimiento. Una puntuación &gt;1 no determina por sí sola el destino ni la urgencia individual: aplicar el protocolo de hemorragia digestiva alta y valoración endoscópica. No sustituye la reanimación ni la evaluación hemodinámica.</div>
+<p class="muted">Referencia: <a href="https://handbook.ggcmedicines.org.uk/guidelines/gastrointestinal-system/glasgow-blatchford-score/" target="_blank" rel="noopener">GGC Medicines — tabla Glasgow-Blatchford</a> · <a href="https://www.esge.com/assets/downloads/pdfs/guidelines/2015_s_0034_1393172.pdf" target="_blank" rel="noopener">ESGE — guía de hemorragia digestiva alta no varicosa (tabla GBS)</a>.</p>
+</section>
+
+<section class="card"><div class="notice"><strong>Importante:</strong> estas escalas son ayudas de estratificación, no decisiones terapéuticas automáticas. Valora el contexto clínico, la estabilidad, las preferencias del paciente y los protocolos vigentes. No sustituyen la evaluación médica.</div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const psiWeights={nursing:10,cancer:30,liver:20,chf:10,cva:10,renal:10,mental:20,rr:20,sbp:20,temp:15,pulse:10,effusion:10,ph:30,bun:20,na:20,glucose:10,hct:10,pao2:10};
+$('calcPsi').addEventListener('click',()=>{
+ const raw=$('age').value,age=Number(raw);
+ if(!raw||!Number.isInteger(age)||age<18||age>120){$('psiScore').textContent='—';$('psiClass').textContent='Introduce una edad válida (18–120 años).';$('psiAdvice').textContent='';return;}
+ let score=age-($('sex').value==='f'?10:0);
+ Object.entries(psiWeights).forEach(([id,w])=>{if($(id).checked)score+=w;});
+ const lowRisk=age<50&&!['cancer','liver','chf','cva','renal'].some(id=>$(id).checked)&&!Object.keys(psiWeights).some(id=>$(id).checked);
+ let cls,advice;
+ if(lowRisk){cls='Clase I (criterio clínico de bajo riesgo; confirmar algoritmo original)';advice='No interpretar la suma aislada como sustituto del algoritmo PSI completo.';}
+ else if(score<=70){cls='Clase II (≤70 puntos)';advice='Riesgo bajo. Valorar tratamiento ambulatorio si la situación clínica y social lo permiten.';}
+ else if(score<=90){cls='Clase III (71–90 puntos)';advice='Riesgo intermedio. Considerar observación o valoración individualizada.';}
+ else if(score<=130){cls='Clase IV (91–130 puntos)';advice='Riesgo alto. Generalmente requiere valoración hospitalaria.';}
+ else{cls='Clase V (>130 puntos)';advice='Riesgo muy alto. Requiere valoración hospitalaria y nivel asistencial según situación clínica.';}
+ $('psiScore').textContent=score+' puntos';$('psiClass').textContent=cls;$('psiAdvice').textContent=advice;
+});
+$('resetPsi').addEventListener('click',()=>{document.querySelectorAll('#age,#sex').forEach(x=>x.value=x.id==='sex'?'m':'');document.querySelectorAll('#nursing,#cancer,#liver,#chf,#cva,#renal,#mental,#rr,#sbp,#temp,#pulse,#effusion,#ph,#bun,#na,#glucose,#hct,#pao2').forEach(x=>x.checked=false);$('psiScore').textContent='—';$('psiClass').textContent='Completa los datos para calcular.';$('psiAdvice').textContent='';});
+$('calcAf').addEventListener('click',()=>{
+ let va=0;['hf','htn','dm','vascular'].forEach(id=>{if($(id).checked)va+=1;});if($('stroke').checked)va+=2;
+ const age=Number(document.querySelector('input[name="ageaf"]:checked').value);va+=age;
+ $('vaScore').textContent=va+' puntos';
+ $('afAdvice').textContent=va>=2?'CHA₂DS₂-VA ≥2: la ESC 2024 recomienda anticoagulación oral en FA clínica, salvo contraindicación.':va===1?'CHA₂DS₂-VA =1: considerar anticoagulación tras valoración individual.':'CHA₂DS₂-VA =0: no alcanza el umbral ESC de riesgo para indicar anticoagulación por esta escala.';
+ $('afDetail').textContent='Reevaluar periódicamente el riesgo. Esta escala no determina el anticoagulante ni su dosis; comprobar función renal, edad, peso, interacciones y criterios específicos de cada fármaco.';
+});
+$('resetAf').addEventListener('click',()=>{['hf','htn','dm','stroke','vascular'].forEach(id=>$(id).checked=false);document.querySelector('input[name="ageaf"][value="0"]').checked=true;$('vaScore').textContent='—';$('afAdvice').textContent='Completa los datos para calcular.';$('afDetail').textContent='';});
+
+$('calcHb').addEventListener('click',()=>{const ids=['hb_htn','hb_renal','hb_liver','hb_stroke','hb_bleed','hb_inr','hb_age','hb_drugs','hb_alcohol'];const score=ids.reduce((s,id)=>s+($(id).checked?1:0),0);$('hbScore').textContent=score+' puntos';$('hbAdvice').textContent=score>=3?'≥3 puntos: riesgo hemorrágico elevado; revisar factores modificables y aumentar la vigilancia.':score>=1?'0–2 puntos: no alcanza el umbral habitual de alto riesgo (interpretar en contexto).':'0 puntos: sin factores HAS-BLED seleccionados.';$('hbDetail').textContent='Puntuación máxima 9. La escala no decide por sí sola si se anticoagula ni sustituye la revisión clínica.';});
+$('resetHb').addEventListener('click',()=>{['hb_htn','hb_renal','hb_liver','hb_stroke','hb_bleed','hb_inr','hb_age','hb_drugs','hb_alcohol'].forEach(id=>$(id).checked=false);$('hbScore').textContent='—';$('hbAdvice').textContent='Completa los datos para calcular.';$('hbDetail').textContent='';});
+$('calcQ').addEventListener('click',()=>{const score=['q_rr','q_sbp','q_mental'].reduce((s,id)=>s+($(id).checked?1:0),0);$('qScore').textContent=score+' / 3';$('qAdvice').textContent=score>=2?'qSOFA ≥2: señal de alarma en contexto de infección; evaluar urgentemente disfunción orgánica y gravedad.': 'qSOFA 0–1: no descarta sepsis. Mantener valoración clínica y utilizar una herramienta de cribado más sensible, como NEWS2, según protocolo.';});
+$('resetQ').addEventListener('click',()=>{['q_rr','q_sbp','q_mental'].forEach(id=>$(id).checked=false);$('qScore').textContent='—';$('qAdvice').textContent='Completa la valoración para calcular.';});
+$('calcNews').addEventListener('click',()=>{
+ const ids=['n_rr','n_spo2','n_sbp','n_hr','n_temp'];const vals=ids.map(id=>$(id).value);
+ if(vals.some(v=>v==='')||$('n_conscious').value===''||$('n_o2').value===''){$('newsScore').textContent='—';$('newsAdvice').textContent='Completa todos los parámetros antes de calcular.';$('newsDetail').textContent='No se deben interpretar variables ausentes como normales.';return;}
+ const [rr,spo2,sbp,hr,temp]=vals.map(Number);if(!Number.isFinite(rr)||!Number.isFinite(spo2)||!Number.isFinite(sbp)||!Number.isFinite(hr)||!Number.isFinite(temp)||rr<=0||spo2<50||spo2>100||sbp<=0||hr<=0||temp<30||temp>43){$('newsScore').textContent='—';$('newsAdvice').textContent='Revisa los valores introducidos.';$('newsDetail').textContent='';return;}
+ let s=0;
+ s+=rr<=8||rr>=25?3:rr<=11?1:rr<=20?0:2;
+ const scale=$('n_scale').value,oxygen=$('n_o2').value==='2';
+ if(scale==='1'){s+=spo2<=91?3:spo2<=93?2:spo2<=95?1:0;}
+ else{s+=spo2<=83?3:spo2<=85?2:spo2<=87?1:spo2<=92?0:spo2<=94?(oxygen?1:0):spo2<=96?(oxygen?2:0):(oxygen?3:0);}
+ s+=Number($('n_o2').value);
+ s+=sbp<=90?3:sbp<=100?2:sbp<=110?1:sbp>=220?3:0;
+ s+=hr<=40?3:hr<=50?1:hr<=90?0:hr<=110?1:hr<=130?2:3;
+ s+=temp<=35?3:temp<=36?1:temp<=38?0:temp<=39?1:2;
+ s+=Number($('n_conscious').value);
+ $('newsScore').textContent=s+' puntos';
+ $('newsAdvice').textContent=s>=7?'NEWS2 ≥7: respuesta de emergencia según protocolo local.':s>=5?'NEWS2 5–6: revisión clínica urgente según protocolo.':'NEWS2 0–4: interpretar con juicio clínico y evolución; no excluye sepsis.';
+ $('newsDetail').textContent='Revisar también si cualquier parámetro individual puntúa 3 (requiere revisión urgente). Total incluye '+(oxygen?'oxígeno suplementario (+2).':'aire ambiente (0 por oxígeno).')+' NEWS2 es una alerta de deterioro, no un diagnóstico de sepsis.';
+});
+$('resetNews').addEventListener('click',()=>{['n_rr','n_spo2','n_sbp','n_hr','n_temp'].forEach(id=>$(id).value='');$('n_conscious').value='';$('n_o2').value='';$('n_scale').value='1';$('newsScore').textContent='—';$('newsAdvice').textContent='Introduce todos los parámetros para calcular.';$('newsDetail').textContent='';});
+
+
+$('calcCurb').addEventListener('click',()=>{
+ const ids=['c_urea','c_rr','c_sbp','c_dbp','c_age'];if(ids.some(id=>$(id).value==='')){$('curbScore').textContent='—';$('curbAdvice').textContent='Completa todos los datos; no se consideran los ausentes como normales.';$('curbDetail').textContent='';return;}
+ const u=Number($('c_urea').value),rr=Number($('c_rr').value),sbp=Number($('c_sbp').value),dbp=Number($('c_dbp').value),age=Number($('c_age').value);
+ if(![u,rr,sbp,dbp,age].every(Number.isFinite)||u<0||rr<=0||sbp<=0||dbp<=0||age<18||age>120){$('curbScore').textContent='—';$('curbAdvice').textContent='Revisa los valores introducidos.';$('curbDetail').textContent='';return;}
+ const parts=[$('c_conf').checked,u>7,rr>=30,sbp<90||dbp<=60,age>=65];const score=parts.filter(Boolean).length;
+ $('curbScore').textContent=score+' / 5';$('curbAdvice').textContent=score<=1?'Bajo riesgo (0–1).':score===2?'Riesgo intermedio (2).':'Alto riesgo (3–5).';
+ $('curbDetail').textContent='Criterios positivos: '+parts.map((v,i)=>v?['confusión','urea >7 mmol/L','FR ≥30/min','PAS <90 o PAD ≤60 mmHg','edad ≥65 años'][i]:null).filter(Boolean).join(', ')+'. Mortalidad estimada a 30 días según grupo NICE: '+(score<=1?'<3 %':score===2?'3–15 %':'>15 %')+'.';
+});
+$('resetCurb').addEventListener('click',()=>{['c_conf'].forEach(id=>$(id).checked=false);['c_urea','c_rr','c_sbp','c_dbp','c_age'].forEach(id=>$(id).value='');$('curbScore').textContent='—';$('curbAdvice').textContent='Completa todos los datos para calcular.';$('curbDetail').textContent='';});
+$('calcWells').addEventListener('click',()=>{
+ const pts=[['w_dvt',3],['w_alt',3],['w_hr',1.5],['w_immob',1.5],['w_prev',1.5],['w_hemo',1],['w_cancer',1]];const score=pts.reduce((s,p)=>s+($(p[0]).checked?p[1]:0),0);
+ $('wellsScore').textContent=score+' puntos';$('wellsAdvice').textContent=score>4?'TEP PROBABLE (>4 puntos). Seguir rama de imagen urgente del algoritmo.':'TEP IMPROBABLE (≤4 puntos). Seguir rama de dímero D del algoritmo.';
+ $('wellsDetail').textContent='Puntos por criterio: '+pts.filter(p=>$(p[0]).checked).map(p=>p[1]).join(' + ')+(pts.some(p=>$(p[0]).checked)?' = ':'')+score+'. La valoración clínica y el algoritmo diagnóstico completo siguen siendo imprescindibles.';
+});
+$('resetWells').addEventListener('click',()=>{['w_dvt','w_alt','w_hr','w_immob','w_prev','w_hemo','w_cancer'].forEach(id=>$(id).checked=false);$('wellsScore').textContent='—';$('wellsAdvice').textContent='Completa la valoración para calcular.';$('wellsDetail').textContent='';});
+$('calcGbs').addEventListener('click',()=>{
+ const ids=['g_urea','g_hb','g_sbp','g_hr'];if(ids.some(id=>$(id).value==='')||$('g_sex').value===''){$('gbsScore').textContent='—';$('gbsAdvice').textContent='Completa todos los datos; no se consideran los ausentes como normales.';$('gbsDetail').textContent='';return;}
+ const u=Number($('g_urea').value),hb=Number($('g_hb').value),sbp=Number($('g_sbp').value),hr=Number($('g_hr').value),sex=$('g_sex').value;
+ if(![u,hb,sbp,hr].every(Number.isFinite)||u<0||hb<=0||sbp<=0||hr<=0){$('gbsScore').textContent='—';$('gbsAdvice').textContent='Revisa los valores introducidos.';$('gbsDetail').textContent='';return;}
+ let score=0;const parts=[];
+ const add=(name,p)=>{if(p){score+=p;parts.push(name+' (+'+p+')');}};
+ add('urea',u>=25?6:u>=10?4:u>=8?3:u>=6.5?2:0);
+ let hp=0;if(sex==='m')hp=hb<10?6:hb<12?3:hb<13?1:0;else hp=hb<10?6:hb<12?1:0;add('hemoglobina',hp);
+ add('PAS',sbp<90?3:sbp<100?2:sbp<110?1:0);
+ add('pulso',hr>=100?1:0);
+ add('melena',$('g_melena').checked?1:0);add('síncope',$('g_syncope').checked?2:0);add('enfermedad hepática',$('g_liver').checked?2:0);add('insuficiencia cardiaca',$('g_hf').checked?2:0);
+ $('gbsScore').textContent=score+' puntos';$('gbsAdvice').textContent=score<=1?'GBS 0–1: muy bajo riesgo; posible manejo ambulatorio si se cumplen condiciones clínicas y organizativas.':'GBS >1: no cumple el umbral de muy bajo riesgo para manejo ambulatorio basado en GBS.';
+ $('gbsDetail').textContent='Factores que suman puntos: '+(parts.length?parts.join(', '):'ninguno')+'. Puntuación calculada con urea en mmol/L y Hb en g/dL.';
+});
+$('resetGbs').addEventListener('click',()=>{['g_urea','g_hb','g_sbp','g_hr'].forEach(id=>$(id).value='');$('g_sex').value='';['g_melena','g_syncope','g_liver','g_hf'].forEach(id=>$(id).checked=false);$('gbsScore').textContent='—';$('gbsAdvice').textContent='Completa todos los datos para calcular.';$('gbsDetail').textContent='';});
+
+</script></body></html>
