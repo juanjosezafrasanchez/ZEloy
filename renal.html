@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f6fa">
 <title>Ajuste renal | MedUrg ZEloy</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#17202a;background:#f3f6fa}
-*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:0 auto;padding:20px 14px}
+*{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:0 auto;padding:20px 14px}
 h1{font-size:25px;margin:0 0 5px}.sub{color:#667085;margin-bottom:18px;font-size:14px}
 .card{background:#fff;border:1px solid #e1e7ef;border-radius:15px;padding:17px;margin-bottom:14px;box-shadow:0 2px 9px #10233f0a}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
@@ -14,10 +15,13 @@ button.secondary{background:#e8eef5;color:#26384d}
 .result{font-size:32px;font-weight:800;color:#164e80;margin:5px 0}.muted{color:#667085;font-size:13px;line-height:1.5}
 .notice{background:#fff8e8;border:1px solid #f1d59a;border-radius:10px;padding:12px;color:#684b13;font-size:13px;line-height:1.5}
 #status{margin-top:9px;color:#b42318;font-size:13px;min-height:18px}
-@media(max-width:560px){.grid{grid-template-columns:1fr}main{padding:15px 10px}}
+.searchrow{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px}
+.empty{border:1px dashed #cbd5e1;border-radius:10px;padding:14px;margin-top:12px;color:#475467;font-size:13px;line-height:1.5}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.searchrow{grid-template-columns:1fr}main{padding:15px 10px}}
 </style></head><body><main>
-<h1>Ajuste renal</h1><div class="sub">Calculadora de aclaramiento de creatinina mediante Cockcroft–Gault</div>
+<h1>Ajuste renal</h1><div class="sub">Aclaramiento de creatinina y consulta farmacológica</div>
 <section class="card">
+<h2 style="font-size:17px;margin:0 0 13px">1. Aclaramiento de creatinina</h2>
 <div class="grid">
 <div><label for="age">Edad (años)</label><input id="age" type="number" min="18" max="120" step="1" inputmode="numeric" placeholder="Ej. 72"></div>
 <div><label for="sex">Sexo utilizado por la fórmula clásica</label><select id="sex"><option value="m">Varón</option><option value="f">Mujer</option></select></div>
@@ -33,9 +37,17 @@ button.secondary{background:#e8eef5;color:#26384d}
 <div class="muted" id="formula">Introduce los datos para realizar el cálculo.</div>
 </section>
 <section class="card">
-<strong>Consulta de medicamentos</strong>
-<p class="muted">El buscador y la base de datos de pautas de ajuste renal están en desarrollo. No se mostrarán recomendaciones de dosis hasta disponer de una fuente autorizada, verificable y versionada.</p>
-<div class="notice"><strong>Importante:</strong> este resultado es una estimación matemática de aclaramiento de creatinina (mL/min), no una tasa de filtrado glomerular estimada (TFGe) ni una recomendación terapéutica. Cockcroft–Gault puede no ser fiable con creatinina inestable o lesión renal aguda, embarazo, extremos de composición corporal o diálisis. La elección del peso debe individualizarse. El factor 0,85 para mujeres corresponde a la fórmula clásica. Contrasta siempre el ajuste con la ficha técnica y el protocolo local.</div>
+<h2 style="font-size:17px;margin:0 0 6px">2. Consulta de medicamentos</h2>
+<p class="muted">Buscador preparado para consultar por principio activo o nombre comercial. La base de fichas de ajuste renal todavía no está incorporada.</p>
+<div class="searchrow">
+<div><label for="drug">Medicamento</label><input id="drug" type="search" placeholder="Principio activo o nombre comercial" autocomplete="off"></div>
+<div><label for="route">Vía</label><select id="route"><option value="all">Todas</option><option value="oral">Oral</option><option value="iv">Intravenosa</option></select></div>
+</div>
+<div id="drugResult" class="empty" aria-live="polite">Escribe un medicamento para consultar el catálogo. No se mostrarán dosis hasta que exista una ficha validada.</div>
+</section>
+<section class="card">
+<div class="notice"><strong>Seguridad clínica:</strong> el resultado es una estimación matemática de aclaramiento de creatinina (mL/min), no una TFGe ni una recomendación terapéutica. Cockcroft–Gault puede no ser fiable con creatinina inestable o lesión renal aguda, embarazo, extremos de composición corporal o diálisis. La elección del peso debe individualizarse. El factor 0,85 para mujeres corresponde a la fórmula clásica. Contrasta siempre el ajuste con la ficha técnica y el protocolo local.</div>
+<p class="muted" style="margin-bottom:0">Las fichas farmacológicas deberán identificar principio activo, marcas/sinónimos, vía, indicación cuando modifique el ajuste, umbral de aclaramiento, pauta habitual, pauta ajustada, dosis e intervalo, dosis máxima, contraindicaciones, fuente primaria, fecha de consulta y fecha de revisión. No se extrapolarán pautas entre vías o indicaciones.</p>
 </section>
 <script>
 const $=id=>document.getElementById(id);
@@ -55,7 +67,16 @@ $('calc').addEventListener('click',()=>{
  $('formula').textContent='Cockcroft–Gault: ((140 − edad) × peso seleccionado) / (72 × creatinina)'+(sex==='f'?' × 0,85':'')+'.';
 });
 $('reset').addEventListener('click',()=>{
- $('age').value='';$('sex').value='m';$('weight').value='';$('creat').value='';clearResult();
- $('age').focus();
+ $('age').value='';$('sex').value='m';$('weight').value='';$('creat').value='';
+ $('drug').value='';$('route').value='all';$('drugResult').textContent='Escribe un medicamento para consultar el catálogo. No se mostrarán dosis hasta que exista una ficha validada.';
+ clearResult();$('age').focus();
 });
+function showCatalogState(){
+ const q=$('drug').value.trim();
+ $('drugResult').textContent=q
+  ? 'No hay fichas farmacológicas validadas disponibles todavía para «'+q+'». No se debe inferir ni calcular una pauta de dosis sin una fuente específica. La vía seleccionada: '+$('route').selectedOptions[0].text+'.'
+  : 'Escribe un medicamento para consultar el catálogo. No se mostrarán dosis hasta que exista una ficha validada.';
+}
+$('drug').addEventListener('input',showCatalogState);
+$('route').addEventListener('change',showCatalogState);
 </script></main></body></html>
