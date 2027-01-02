@@ -3,88 +3,79 @@
 <meta name="theme-color" content="#f3f6fa">
 <title>Ajuste renal | MedUrg ZEloy</title>
 <style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#17202a;background:#f3f6fa}
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#17283b;background:#f3f6fa}
 *{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:0 auto;padding:20px 14px}
-h1{font-size:25px;margin:0 0 5px}.sub{color:#667085;margin-bottom:18px;font-size:14px}
+h1{font-size:25px;margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}h3{font-size:16px;margin:18px 0 8px}
 .card{background:#fff;border:1px solid #e1e7ef;border-radius:15px;padding:17px;margin-bottom:14px;box-shadow:0 2px 9px #10233f0a}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}
-input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:#fff;color:#17202a}
-button{border:0;border-radius:9px;background:#1d5e9e;color:white;font-weight:700;padding:11px 15px;font-size:14px;cursor:pointer;margin:14px 8px 0 0}
-button.secondary{background:#e8eef5;color:#26384d}
-.result{font-size:32px;font-weight:800;color:#164e80;margin:5px 0}.muted{color:#667085;font-size:13px;line-height:1.5}
-.notice{background:#fff8e8;border:1px solid #f1d59a;border-radius:10px;padding:12px;color:#684b13;font-size:13px;line-height:1.5}
-#status{margin-top:9px;color:#b42318;font-size:13px;min-height:18px}
-.searchrow{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px}
-.empty{border:1px dashed #cbd5e1;border-radius:10px;padding:14px;margin-top:12px;color:#475467;font-size:13px;line-height:1.5}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.searchrow{grid-template-columns:1fr}main{padding:15px 10px}}
-</style></head><body><main>
-<h1>Ajuste renal</h1><div class="sub">Aclaramiento de creatinina y consulta farmacológica</div>
-<section class="card">
-<h2 style="font-size:17px;margin:0 0 13px">1. Aclaramiento de creatinina</h2>
+input,select{width:100%;padding:11px;border:1px solid #b8c5d5;border-radius:9px;font-size:16px;background:#fff;color:#17283b}
+button{border:0;border-radius:9px;background:#1d5e9e;color:white;font-weight:700;padding:11px 15px;font-size:14px;cursor:pointer;margin:8px 8px 0 0}
+button.secondary{background:#e8eef5;color:#26384d}button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid #2b81cc;outline-offset:2px}
+.result{font-size:32px;font-weight:800;color:#164e80;margin:5px 0;font-variant-numeric:tabular-nums}
+.muted{color:#4d5c70;font-size:13px;line-height:1.55}.notice{background:#fff8e8;border:1px solid #e7c77f;border-radius:10px;padding:12px;color:#664b18;font-size:13px;line-height:1.55}
+.alert{color:#a12719;font-size:13px;font-weight:600;line-height:1.5;margin:8px 0}
+.searchrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.searchwide{grid-column:1/-1}
+.empty{border:1px dashed #cbd5e1;border-radius:10px;padding:14px;color:#475467;font-size:13px;line-height:1.5}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.5}caption{text-align:left;font-weight:700;margin-bottom:7px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid #e1e7ef;vertical-align:top}thead th{background:#eef3f8}.match{background:#e6f0fb;outline:1px solid #447ab1;outline-offset:-1px}
+.smalltitle{font-size:13px;font-weight:700;color:#315d89;letter-spacing:.02em}
+.status{background:#eef3f8;border-radius:9px;padding:12px;font-size:13px;margin-top:12px;line-height:1.5}
+a{color:#145c9e;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:560px){.grid,.searchrow{grid-template-columns:1fr}main{padding:15px 10px}.card{padding:14px}.result{font-size:29px}}
+</style></head>
+<body><main>
+<h1>Ajuste renal · Vía intravenosa</h1>
+<p class="notice"><strong>Versión de revisión documental · No validada para uso asistencial.</strong> Las fichas son extractos contrastados de CIMA, pendientes de validación clínica independiente. No se prescribe ni calcula una dosis individual. No introducir datos identificativos.</p>
+<section class="card" aria-labelledby="calcHeading">
+<h2 id="calcHeading">1. Aclaramiento de creatinina (adultos)</h2>
 <div class="grid">
-<div><label for="age">Edad (años)</label><input id="age" type="number" min="18" max="120" step="1" inputmode="numeric" placeholder="Ej. 72"></div>
-<div><label for="sex">Sexo utilizado por la fórmula clásica</label><select id="sex"><option value="m">Varón</option><option value="f">Mujer</option></select></div>
-<div><label for="weight">Peso seleccionado para el cálculo (kg)</label><input id="weight" type="number" min="1" max="350" step="0.1" inputmode="decimal" placeholder="Ej. 70"></div>
-<div><label for="creat">Creatinina sérica (mg/dL)</label><input id="creat" type="text" inputmode="decimal" placeholder="Ej. 1,4" autocomplete="off"></div>
+<div><label for="age">Edad (años)</label><input id="age" type="text" inputmode="numeric" placeholder="72" autocomplete="off"></div>
+<div><label for="sex">Sexo utilizado por la fórmula clásica</label><select id="sex"><option value="">Seleccionar…</option><option value="m">Varón</option><option value="f">Mujer</option></select></div>
+<div><label for="weight">Peso elegido para Cockcroft–Gault (kg)</label><input id="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="70"></div>
+<div><label for="creat">Creatinina sérica (mg/dL)</label><input id="creat" type="text" inputmode="decimal" autocomplete="off" placeholder="1,4"></div>
 </div>
-<p class="muted">Introduce el peso que hayas seleccionado clínicamente (real, ideal o ajustado). La aplicación no determina automáticamente cuál corresponde. La creatinina debe estar expresada en mg/dL.</p>
-<button id="calc" type="button">Calcular aclaramiento</button><button id="reset" class="secondary" type="button">Borrar datos</button>
-<div id="status" role="alert" aria-live="polite"></div>
-</section>
-<section class="card" aria-live="polite">
+<p class="muted">Selecciona clínicamente peso real, ideal o ajustado. El resultado es un CrCl absoluto estimado (mL/min), no una TFGe ni un CrCl normalizado. </p>
+<button id="calc" type="button">Calcular aclaramiento</button><button id="reset" class="secondary" type="button">Borrar todos los datos</button>
+<p id="status" class="alert" role="alert"></p>
+<div aria-live="polite">
 <div class="muted">Aclaramiento estimado (Cockcroft–Gault)</div><div class="result" id="value">— mL/min</div>
 <div class="muted" id="formula">Introduce los datos para realizar el cálculo.</div>
-</section>
-<section class="card">
-<h2 style="font-size:17px;margin:0 0 6px">2. Consulta de medicamentos</h2>
-<p class="muted">Primera selección documental para adultos. Las pautas se muestran solo para la presentación y vía descritas en la ficha oficial. Comprueba indicación, dosis habitual, situación clínica y protocolo local.</p>
-<div class="searchrow">
-<div><label for="drug">Medicamento</label><input id="drug" type="search" placeholder="Principio activo o nombre comercial" autocomplete="off"></div>
-<div><label for="route">Vía</label><select id="route"><option value="all">Todas</option><option value="oral">Oral</option><option value="iv">Intravenosa</option></select></div>
 </div>
-<div id="drugResult" class="empty" aria-live="polite">Busca amoxicilina/clavulánico, cefuroxima, ceftriaxona o ciprofloxacino.</div>
 </section>
-<section class="card">
-<div class="notice"><strong>Seguridad clínica:</strong> el resultado es una estimación matemática de aclaramiento de creatinina (mL/min), no una TFGe ni una recomendación terapéutica. Cockcroft–Gault puede no ser fiable con creatinina inestable o lesión renal aguda, embarazo, extremos de composición corporal o diálisis. La elección del peso debe individualizarse. El factor 0,85 para mujeres corresponde a la fórmula clásica. Contrasta siempre el ajuste con la ficha técnica y el protocolo local.</div>
-<p class="muted" style="margin-bottom:0">Las fichas farmacológicas deberán identificar principio activo, marcas/sinónimos, vía, indicación cuando modifique el ajuste, umbral de aclaramiento, pauta habitual, pauta ajustada, dosis e intervalo, dosis máxima, contraindicaciones, fuente primaria, fecha de consulta y fecha de revisión. No se extrapolarán pautas entre vías o indicaciones.</p>
+<section class="card" aria-labelledby="consultHeading">
+<h2 id="consultHeading">2. Consulta de antibióticos intravenosos</h2>
+<div class="searchrow">
+<div><label for="principle">Principio activo</label><select id="principle"><option value="">Todos los principios activos</option></select></div>
+<div><label for="brand">Nombre comercial</label><select id="brand"><option value="">Todas las marcas</option></select></div>
+<div class="searchwide"><label for="drug">Búsqueda alternativa (opcional)</label><input id="drug" type="search" autocomplete="off" placeholder="Ej. levofloxacino o 500 mg"></div>
+
+</div>
+<p id="searchStatus" class="muted" aria-live="polite">Selecciona un principio activo o un nombre comercial. Sólo se muestran presentaciones intravenosas documentadas.</p>
+<label for="product">Presentación exacta</label>
+<select id="product" disabled><option value="">Seleccionar presentación…</option></select>
+<p class="muted">Elegir explícitamente el producto. Las concentraciones y marcas no documentadas no generan resultados equivalentes.</p>
+<div id="drugResult" class="empty" aria-live="polite">Selecciona una presentación para consultar la ficha.</div>
 </section>
-<script>
-const $=id=>document.getElementById(id);
-function clearResult(message='Introduce los datos para realizar el cálculo.'){
- $('value').textContent='— mL/min';$('formula').textContent=message;$('status').textContent='';
-}
-$('calc').addEventListener('click',()=>{
- const age=Number($('age').value),weight=Number($('weight').value),creat=Number(String($('creat').value).trim().replace(',','.')),sex=$('sex').value;
- $('status').textContent='';
- if(!$('age').value||!$('weight').value||!String($('creat').value).trim()||!Number.isFinite(age)||age<18||age>120||!Number.isFinite(weight)||weight<=0||weight>350||!Number.isFinite(creat)||creat<=0||creat>30){
-  $('status').textContent='Revisa los datos: edad entre 18 y 120 años, peso mayor de 0 y hasta 350 kg, y creatinina mayor de 0 y hasta 30 mg/dL.';
-  clearResult('No se ha realizado el cálculo.');return;
- }
- const result=((140-age)*weight)/(72*creat)*(sex==='f'?0.85:1);
- if(!Number.isFinite(result)||result<0){clearResult('No se ha podido obtener un resultado válido.');$('status').textContent='Comprueba los datos introducidos.';return;}
- $('value').textContent=result.toFixed(1)+' mL/min';
- $('formula').textContent='Cockcroft–Gault: ((140 − edad) × peso seleccionado) / (72 × creatinina)'+(sex==='f'?' × 0,85':'')+'.';
-});
-$('reset').addEventListener('click',()=>{
- $('age').value='';$('sex').value='m';$('weight').value='';$('creat').value='';
- $('drug').value='';$('route').value='all';$('drugResult').textContent='Escribe un medicamento para consultar el catálogo. No se mostrarán dosis hasta que exista una ficha validada.';
- clearResult();$('age').focus();
-});
-const renalCatalog = [
- {names:["amoxicilina/clavulanico","amoxicilina/acido clavulanico","augmentine","amoxicilina clavulanato"],route:"oral",label:"Amoxicilina/ácido clavulánico 500 mg/125 mg — vía oral",basis:"Adultos y pacientes ≥40 kg; pauta de esta concentración (4:1). No extrapolar a 875/125 mg ni a formulaciones IV.",rows:[["CrCl >30 mL/min","No requiere ajuste renal."],["CrCl 10–30 mL/min","500 mg/125 mg cada 12 h."],["CrCl <10 mL/min","500 mg/125 mg cada 24 h."],["Hemodiálisis","500/125 mg cada 24 h; administrar además 500/125 mg durante la diálisis y repetir al final."]],source:"https://cima.aemps.es/cima/dochtml/ft/62802/FichaTecnica_62802.html",note:"La ficha consultada indica que los ajustes se basan en la cantidad máxima recomendada de amoxicilina. Para CrCl <30 mL/min no usar la presentación 875/125 mg según su ficha técnica."},
- {names:["cefuroxima","cefuroxima axetilo","zinnat"],route:"oral",label:"Cefuroxima axetilo — vía oral",basis:"Adultos; dosis estándar individual de 125–500 mg cada 12 h. No es bioequivalente miligramo por miligramo a la suspensión.",rows:[["CrCl ≥30 mL/min/1,73 m²","Sin ajuste estándar."],["CrCl 10–29 mL/min/1,73 m²","Dosis individual estándar cada 24 h."],["CrCl <10 mL/min/1,73 m²","Dosis individual estándar cada 48 h."],["Hemodiálisis","Una dosis individual estándar al final de cada sesión."]],source:"https://cima.aemps.es/cima/dochtml/ft/72258/FT_72258.html",note:"La ficha técnica expresa el aclaramiento normalizado por 1,73 m². No aplicar esta tabla a cefuroxima sódica IV."},
- {names:["ceftriaxona","rocefin"],route:"iv",label:"Ceftriaxona — vía IV/IM",basis:"Adultos; pauta habitual según indicación. El ajuste renal aislado es excepcional.",rows:[["Insuficiencia renal con función hepática conservada","No es necesario reducir la dosis."],["CrCl <10 mL/min","No superar 2 g/día."],["Diálisis","No precisa dosis suplementaria tras diálisis; hemodiálisis y diálisis peritoneal no eliminan ceftriaxona."]],source:"https://cima.aemps.es/cima/dochtml/ft/64951/FT_64951.html",note:"Si coexiste insuficiencia renal y hepática grave, la ficha recomienda vigilancia estrecha y puede requerirse monitorización de concentraciones."},
- {names:["ciprofloxacino","ciproxin"],route:"oral",label:"Ciprofloxacino — vía oral",basis:"Adultos; dosis según tipo y gravedad de infección. La ficha consultada incluye pauta oral en insuficiencia renal.",rows:[["CrCl >60 mL/min/1,73 m²","Posología habitual según infección."],["CrCl 30–60 mL/min/1,73 m²","250–500 mg cada 12 h."],["CrCl <30 mL/min/1,73 m²","250–500 mg cada 24 h."],["Hemodiálisis","250–500 mg cada 24 h, después de la diálisis."],["Diálisis peritoneal","250–500 mg cada 24 h."]],source:"https://cima.aemps.es/cima/dochtml/ft/64978/FT_64978.html",note:"La tabla de la ficha técnica consultada presenta además creatinina sérica en µmol/L. Verificar la indicación y la presentación concreta antes de prescribir."}
-];
-function showCatalogState(){
- const q=$('drug').value.trim().toLocaleLowerCase('es'),route=$('route').value;
- if(!q){$('drugResult').textContent='Busca amoxicilina/clavulánico, cefuroxima, ceftriaxona o ciprofloxacino.';return;}
- const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- const matches=renalCatalog.filter(d=>(route==='all'||d.route===route)&&d.names.some(n=>norm(n).includes(norm(q))||norm(q).includes(norm(n))));
- if(!matches.length){$('drugResult').textContent='No hay una ficha validada para «'+$('drug').value+'» y la vía seleccionada. No se inferirá una pauta.';return;}
- $('drugResult').innerHTML=matches.map(d=>'<article style="border-top:1px solid #e1e7ef;padding-top:12px;margin-top:12px"><strong>'+d.label+'</strong><p class="muted">'+d.basis+'</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tbody>'+d.rows.map(r=>'<tr><td style="padding:7px;border-bottom:1px solid #e1e7ef;font-weight:650;vertical-align:top">'+r[0]+'</td><td style="padding:7px;border-bottom:1px solid #e1e7ef">'+r[1]+'</td></tr>').join('')+'</tbody></table></div><p class="muted">'+d.note+'</p><p class="muted">Fuente oficial: <a href="'+d.source+'" target="_blank" rel="noopener">Ficha técnica CIMA/AEMPS</a></p></article>').join('');
-}
-$('drug').addEventListener('input',showCatalogState);
-$('route').addEventListener('change',showCatalogState);
-</script></main></body></html>
+<section class="card" id="context" hidden aria-labelledby="contextHeading">
+<h2 id="contextHeading">3. Comparación del rango renal documental</h2>
+<p class="muted">Opcional y solo para revisión técnica: localiza la fila del documento, no una pauta individual. No se aplican reglas de insuficiencia renal estable a LRA o diálisis.</p>
+<div class="grid">
+<div><label for="renalState">Situación renal</label><select id="renalState"><option value="">Seleccionar…</option><option value="stable">Estable, sin diálisis</option><option value="aki">Lesión renal aguda / creatinina inestable</option><option value="hd">Hemodiálisis</option><option value="pd">Diálisis peritoneal</option><option value="crrt">Terapia renal sustitutiva continua</option><option value="other">Otra / no conocida</option></select></div>
+<div id="weightGroup" hidden><label for="actualWeight">Peso real (kg), para el grupo posológico</label><input id="actualWeight" type="text" inputmode="decimal" autocomplete="off"></div>
+<div id="hepaticGroup" hidden><label for="hepatic">Función hepática</label><select id="hepatic"><option value="">Seleccionar…</option><option value="preserved">Conservada</option><option value="altered">Alterada o no conocida</option></select></div>
+<div><label for="metric">Métrica para comparar</label><select id="metric"><option value="">Seleccionar…</option><option value="crcl_absoluto">CrCl absoluto (mL/min) calculado arriba</option><option value="crcl_normalizado">CrCl normalizado (mL/min/1,73 m²) documentado</option><option value="egfr">TFGe normalizada (no intercambiable)</option></select></div>
+<div id="normalizedGroup" hidden><label for="normalized">CrCl normalizado documentado (mL/min/1,73 m²)</label><input id="normalized" type="text" inputmode="decimal" autocomplete="off"><p class="muted">No introducir una TFGe en este campo.</p></div>
+
+</div>
+<button id="compare" type="button">Comprobar rango documental</button>
+<div id="comparison" class="status" aria-live="polite">Sin comparación.</div>
+</section>
+<section class="card notice"><strong>Seguridad clínica</strong><p>El cálculo puede no ser fiable cuando la creatinina no está en equilibrio, durante el embarazo, en extremos de composición corporal o con tratamiento renal sustitutivo. No utilizar esta copia para indicar dosis. La fuente original, el protocolo local y una revisión clínica prevalecen.</p></section>
+</main>
+<script src="js/renal-catalog.js"></script>
+<script src="js/renal-engine.js"></script>
+<script src="js/renal-ui.js?v=p4-selectores1"></script>
+</body></html>
