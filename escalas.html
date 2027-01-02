@@ -62,14 +62,14 @@ button.secondary{background:#e8eef5;color:#26384d}
 <p class="muted">Referencia: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7128950/" target="_blank" rel="noopener">Guía SEPAR de neumonía adquirida en la comunidad (tabla de Fine)</a>.</p>
 </section>
 <section class="card">
-<h2>2. CHA₂DS₂-VASc y CHA₂DS₂-VA — Fibrilación auricular</h2>
-<p class="muted">Calcula ambas puntuaciones. La ESC 2024 recomienda CHA₂DS₂-VA para orientar la decisión de anticoagulación en fibrilación auricular clínica; CHA₂DS₂-VASc se mantiene visible para comparación con recomendaciones y documentación previas.</p>
+<h2>2. CHA₂DS₂-VA — Fibrilación auricular</h2>
+<p class="muted">La ESC 2024 recomienda CHA₂DS₂-VA para orientar la decisión de anticoagulación en fibrilación auricular clínica. No incluye el sexo como variable de puntuación.</p>
 <div class="grid">
-<label class="item"><input type="checkbox" id="hf">Insuficiencia cardiaca o disfunción ventricular izquierda (+1)</label>
-<label class="item"><input type="checkbox" id="htn">Hipertensión arterial (+1)</label>
+<label class="item"><input type="checkbox" id="hf">Insuficiencia cardiaca (cualquier fracción de eyección) o FEVI ≤40 %, aunque sea asintomática (+1)</label>
+<label class="item"><input type="checkbox" id="htn">Hipertensión arterial (diagnóstico o tratamiento antihipertensivo) (+1)</label>
 <label class="item"><input type="checkbox" id="dm">Diabetes mellitus (+1)</label>
 <label class="item"><input type="checkbox" id="stroke">Ictus, AIT o tromboembolismo arterial previo (+2)</label>
-<label class="item"><input type="checkbox" id="vascular">Enfermedad vascular: infarto, arteriopatía periférica o placa aórtica (+1)</label>
+<label class="item"><input type="checkbox" id="vascular">Enfermedad vascular: infarto, enfermedad coronaria, revascularización o enfermedad arterial periférica / placa aórtica compleja (+1)</label>
 </div>
 <h3>Edad</h3>
 <div class="grid">
@@ -77,11 +77,10 @@ button.secondary{background:#e8eef5;color:#26384d}
 <label class="item"><input type="radio" name="ageaf" value="1">65–74 años (+1)</label>
 <label class="item"><input type="radio" name="ageaf" value="2">75 años o más (+2)</label>
 </div>
-<label class="item"><input type="checkbox" id="female">Sexo femenino (+1 en CHA₂DS₂-VASc; no puntúa en CHA₂DS₂-VA)</label>
+
 <button id="calcAf" type="button">Calcular puntuaciones</button><button id="resetAf" class="secondary" type="button">Limpiar escala</button>
 <div class="output" aria-live="polite">
-<div class="muted">CHA₂DS₂-VASc</div><div class="result" id="vascScore">—</div>
-<div class="muted">CHA₂DS₂-VA</div><div class="result" id="vaScore">—</div>
+<div class="muted">Puntuación CHA₂DS₂-VA</div><div class="result" id="vaScore">—</div>
 <strong id="afAdvice">Completa los datos para calcular.</strong>
 <p class="muted" id="afDetail"></p>
 </div>
@@ -111,10 +110,9 @@ $('resetPsi').addEventListener('click',()=>{document.querySelectorAll('#age,#sex
 $('calcAf').addEventListener('click',()=>{
  let va=0;['hf','htn','dm','vascular'].forEach(id=>{if($(id).checked)va+=1;});if($('stroke').checked)va+=2;
  const age=Number(document.querySelector('input[name="ageaf"]:checked').value);va+=age;
- const vasc=va+($('female').checked?1:0);
- $('vaScore').textContent=va+' puntos';$('vascScore').textContent=vasc+' puntos';
+ $('vaScore').textContent=va+' puntos';
  $('afAdvice').textContent=va>=2?'CHA₂DS₂-VA ≥2: la ESC 2024 recomienda anticoagulación oral en FA clínica, salvo contraindicación.':va===1?'CHA₂DS₂-VA =1: considerar anticoagulación tras valoración individual.':'CHA₂DS₂-VA =0: no alcanza el umbral ESC de riesgo para indicar anticoagulación por esta escala.';
- $('afDetail').textContent='La puntuación CHA₂DS₂-VA excluye el sexo femenino. Revisar periódicamente el riesgo y comprobar criterios específicos de cada anticoagulante si se decide tratar.';
+ $('afDetail').textContent='Reevaluar periódicamente el riesgo. Esta escala no determina el anticoagulante ni su dosis; comprobar función renal, edad, peso, interacciones y criterios específicos de cada fármaco.';
 });
-$('resetAf').addEventListener('click',()=>{['hf','htn','dm','stroke','vascular','female'].forEach(id=>$(id).checked=false);document.querySelector('input[name="ageaf"][value="0"]').checked=true;$('vaScore').textContent='—';$('vascScore').textContent='—';$('afAdvice').textContent='Completa los datos para calcular.';$('afDetail').textContent='';});
+$('resetAf').addEventListener('click',()=>{['hf','htn','dm','stroke','vascular'].forEach(id=>$(id).checked=false);document.querySelector('input[name="ageaf"][value="0"]').checked=true;$('vaScore').textContent='—';$('afAdvice').textContent='Completa los datos para calcular.';$('afDetail').textContent='';});
 </script></body></html>
