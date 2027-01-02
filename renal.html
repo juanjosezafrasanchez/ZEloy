@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajuste renal | MedUrg ZEloy</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#17202a;background:#f3f6fa}
+*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:0 auto;padding:20px 14px}
+h1{font-size:25px;margin:0 0 5px}.sub{color:#667085;margin-bottom:18px;font-size:14px}
+.card{background:#fff;border:1px solid #e1e7ef;border-radius:15px;padding:17px;margin-bottom:14px;box-shadow:0 2px 9px #10233f0a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:#fff;color:#17202a}
+button{border:0;border-radius:9px;background:#1d5e9e;color:white;font-weight:700;padding:11px 15px;font-size:14px;cursor:pointer;margin-top:14px}
+.result{font-size:32px;font-weight:800;color:#164e80;margin:5px 0}.muted{color:#667085;font-size:13px;line-height:1.5}
+.notice{background:#fff8e8;border:1px solid #f1d59a;border-radius:10px;padding:12px;color:#684b13;font-size:13px;line-height:1.5}
+#status{margin-top:9px;color:#b42318;font-size:13px;min-height:18px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}main{padding:15px 10px}}
+</style></head><body><main>
+<h1>Ajuste renal</h1><div class="sub">Calculadora de aclaramiento de creatinina mediante Cockcroft–Gault</div>
+<section class="card">
+<div class="grid">
+<div><label for="age">Edad (años)</label><input id="age" type="number" min="18" max="120" step="1" placeholder="Ej. 72"></div>
+<div><label for="sex">Sexo utilizado por la fórmula</label><select id="sex"><option value="m">Varón</option><option value="f">Mujer</option></select></div>
+<div><label for="weight">Peso para el cálculo (kg)</label><input id="weight" type="number" min="1" max="350" step="0.1" placeholder="Peso seleccionado"></div>
+<div><label for="creat">Creatinina sérica (mg/dL)</label><input id="creat" type="number" min="0.1" max="30" step="0.01" placeholder="Ej. 1,4"></div>
+</div>
+<button id="calc">Calcular aclaramiento</button><div id="status" role="alert"></div>
+</section>
+<section class="card" aria-live="polite">
+<div class="muted">Aclaramiento estimado (Cockcroft–Gault)</div><div class="result" id="value">— mL/min</div>
+<div class="muted" id="formula">Introduce los datos para realizar el cálculo.</div>
+</section>
+<section class="card">
+<strong>Consulta de medicamentos</strong>
+<p class="muted">El buscador y la base de datos de pautas de ajuste renal están en desarrollo. No se mostrarán recomendaciones de dosis hasta disponer de una fuente autorizada, verificable y versionada.</p>
+<div class="notice"><strong>Importante:</strong> este resultado es una estimación matemática, no una recomendación terapéutica. Cockcroft–Gault puede no ser fiable con creatinina inestable o lesión renal aguda, embarazo, extremos de composición corporal o diálisis. La elección del peso (real, ideal o ajustado) debe individualizarse. Contrasta siempre el ajuste con la ficha técnica y el protocolo local.</div>
+</section>
+<script>
+const $=id=>document.getElementById(id);
+$('calc').addEventListener('click',()=>{
+ const age=Number($('age').value),weight=Number($('weight').value),creat=Number(String($('creat').value).replace(',','.')),sex=$('sex').value;
+ $('status').textContent='';
+ if(!Number.isFinite(age)||age<18||age>120||!Number.isFinite(weight)||weight<=0||!Number.isFinite(creat)||creat<=0){$('status').textContent='Revisa edad, peso y creatinina: deben ser valores válidos y positivos (edad entre 18 y 120 años).';$('value').textContent='— mL/min';$('formula').textContent='No se ha realizado el cálculo.';return;}
+ const raw=((140-age)*weight)/(72*creat)*(sex==='f'?0.85:1);
+ $('value').textContent=raw.toFixed(1)+' mL/min';
+ $('formula').textContent='Cockcroft–Gault: ((140 − edad) × peso) / (72 × creatinina)'+(sex==='f'?' × 0,85':'')+'. Resultado sin redondeo clínico adicional.';
+});
+</script></main></body></html>
