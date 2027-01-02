@@ -16,7 +16,7 @@ button.secondary{background:#e8eef5;color:#26384d}button:disabled{opacity:.55;cu
 .result{font-size:32px;font-weight:800;color:#164e80;margin:5px 0;font-variant-numeric:tabular-nums}
 .muted{color:#4d5c70;font-size:13px;line-height:1.55}.notice{background:#fff8e8;border:1px solid #e7c77f;border-radius:10px;padding:12px;color:#664b18;font-size:13px;line-height:1.55}
 .alert{color:#a12719;font-size:13px;font-weight:600;line-height:1.5;margin:8px 0}
-.searchrow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.searchrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.searchwide{grid-column:1/-1}
 .empty{border:1px dashed #cbd5e1;border-radius:10px;padding:14px;color:#475467;font-size:13px;line-height:1.5}
 .tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.5}caption{text-align:left;font-weight:700;margin-bottom:7px}
 th,td{text-align:left;padding:9px;border-bottom:1px solid #e1e7ef;vertical-align:top}thead th{background:#eef3f8}.match{background:#e6f0fb;outline:1px solid #447ab1;outline-offset:-1px}
@@ -48,10 +48,12 @@ a{color:#145c9e;overflow-wrap:anywhere}
 <section class="card" aria-labelledby="consultHeading">
 <h2 id="consultHeading">2. Consulta de antibióticos intravenosos</h2>
 <div class="searchrow">
-<div><label for="drug">Principio activo o marca documentada</label><input id="drug" type="search" autocomplete="off" placeholder="Ej. cefuroxima"></div>
+<div><label for="principle">Principio activo</label><select id="principle"><option value="">Todos los principios activos</option></select></div>
+<div><label for="brand">Nombre comercial</label><select id="brand"><option value="">Todas las marcas</option></select></div>
+<div class="searchwide"><label for="drug">Búsqueda alternativa (opcional)</label><input id="drug" type="search" autocomplete="off" placeholder="Ej. levofloxacino o 500 mg"></div>
 
 </div>
-<p id="searchStatus" class="muted" aria-live="polite">Escribe al menos tres caracteres. Sólo se muestran presentaciones intravenosas documentadas.</p>
+<p id="searchStatus" class="muted" aria-live="polite">Selecciona un principio activo o un nombre comercial. Sólo se muestran presentaciones intravenosas documentadas.</p>
 <label for="product">Presentación exacta</label>
 <select id="product" disabled><option value="">Seleccionar presentación…</option></select>
 <p class="muted">Elegir explícitamente el producto. Las concentraciones y marcas no documentadas no generan resultados equivalentes.</p>
@@ -75,5 +77,5 @@ a{color:#145c9e;overflow-wrap:anywhere}
 </main>
 <script src="js/renal-catalog.js"></script>
 <script src="js/renal-engine.js"></script>
-<script src="js/renal-ui.js"></script>
+<script src="js/renal-ui.js?v=p4-selectores1"></script>
 </body></html>

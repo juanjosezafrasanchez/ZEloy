@@ -34,23 +34,56 @@
   clearPatientContext();$('hepaticGroup').hidden=true;$('weightGroup').hidden=true;
   resetComparison();
  }
- function updateSearch(){
+ const sortedUnique=values=>[...new Set(values)].sort((a,b)=>a.localeCompare(b,'es',{sensitivity:'base'}));
+ const principles=sortedUnique(C.map(d=>d.principio)), brands=sortedUnique(C.map(d=>d.marca));
+ function fillSelector(id,values,label){
+  const el=$(id),previous=el.value;
+  el.replaceChildren(node('option',label));el.firstChild.value='';
+  values.forEach(v=>{const opt=node('option',v);opt.value=v;el.append(opt);});
+  el.value=values.includes(previous)?previous:'';
+ }
+ function setFilters(source){
+  // Ambas listas completas son puntos de entrada independientes.
+  // Al elegir una, se borra la búsqueda y se sincroniza la otra si es inequívoca.
+  if(source==='principle'||source==='brand'){
+   $('drug').value='';
+   const other=source==='principle'?'brand':'principle';
+   const key=source==='principle'?'principio':'marca', otherKey=other==='brand'?'marca':'principio';
+   const value=$(source).value;
+   const matches=value?sortedUnique(C.filter(d=>d[key]===value).map(d=>d[otherKey])):[];
+   $(other).value=matches.length===1?matches[0]:'';
+  }else if(source==='drug'){
+   $('principle').value='';$('brand').value='';
+  }
+ }
+ function matchingProducts(){
+  const q=$('drug').value.trim(),principle=$('principle').value,brand=$('brand').value;
+  if(q)return E.search(ZEloyRenalCatalog,q,'iv');
+  if(!principle&&!brand)return [];
+  return C.filter(d=>(!principle||d.principio===principle)&&(!brand||d.marca===brand));
+ }
+ function updateSearch(source){
+  setFilters(source);
   clearSelection();
-  const result=E.search(ZEloyRenalCatalog,$('drug').value,'iv');
-  const p=$('product');p.replaceChildren(node('option','Seleccionar presentación…'));p.firstChild.value='';
+  const result=matchingProducts();
+  const p=$('product');p.replaceChildren(node('option','Seleccionar presentación…'));p.firstChild.value='';p.value='';
   result.forEach(d=>{const opt=node('option',title(d));opt.value=d.id;p.append(opt);});
   p.disabled=!result.length;
-  $('searchStatus').textContent=$('drug').value.trim().length<3?'Escribe al menos tres caracteres.':
-    result.length?result.length+' presentación(es) documentada(s). Selecciona la exacta.':
-    'No hay coincidencia intravenosa documentada para ese medicamento y concentración. No se mostrará una alternativa.';
+  const q=$('drug').value.trim(),hasFilter=!!($('principle').value||$('brand').value);
+  $('searchStatus').textContent=result.length?result.length+' presentación(es) documentada(s). Selecciona la exacta.':
+    q.length>=3||hasFilter?'No hay coincidencia intravenosa documentada. No se mostrará una alternativa.':
+    q?'Escribe al menos tres caracteres.':
+    principles.length+' principios activos o asociaciones · '+brands.length+' nombres comerciales · '+C.length+' presentaciones IV documentadas.';
  }
+ fillSelector('principle',principles,'Todos los principios activos');
+ fillSelector('brand',brands,'Todas las marcas');
  function render(){
   const product=$('product').value;
   clearSelection();
   selected=C.find(d=>d.id===product)||null;
   if(!selected)return;
   // No permite que una presentación de otra búsqueda se reinyecte en el selector.
-  if(!E.search(ZEloyRenalCatalog,$('drug').value,'iv').some(d=>d.id===selected.id)){clearSelection();return;}
+  if(!matchingProducts().some(d=>d.id===selected.id)){clearSelection();return;}
   const d=selected, out=$('drugResult');
   out.className='';out.replaceChildren(node('h3',title(d)),node('p','Contraste documental realizado · Validación clínica independiente pendiente','notice'));
   out.append(node('p','Métrica: '+metricLabel(d.metrica),'smalltitle'),node('p','Ámbito: adultos'+(d.pesoMin?' con peso real '+(d.pesoMinExclusivo?'>':'≥')+d.pesoMin+' kg':'')+'.','muted'));
@@ -62,7 +95,7 @@
   d.reglas.forEach((rule,i)=>{const tr=node('tr');tr.dataset.rule=String(i);const th=node('th',rule.label);th.scope='row';tr.append(th,node('td',rule.text));body.append(tr);});table.append(body);wrap.append(table);out.append(wrap);
   out.append(node('h3','Situaciones especiales'));
   if(!d.especiales.length)out.append(node('p','No se ha documentado una pauta de diálisis para este registro; no inferirla.','muted'));
-  else d.especiales.forEach(s=>out.append(node('p',s.modalidad+': '+s.text,'muted')));
+  else d.especiales.forEach(s=>out.append(node('p',s.modalidad+': '+s.texto,'muted')));
   out.append(node('h3','Limitaciones y precauciones'));
   const ul=node('ul',undefined,'muted');d.notas.forEach(s=>ul.append(node('li',s)));out.append(ul,node('p',d.dosis_carga,'muted'));
   const link=node('a','Ficha técnica oficial CIMA/AEMPS');link.href=d.fuente.url;link.target='_blank';link.rel='noopener noreferrer';
@@ -81,7 +114,8 @@
   }
   $('context').hidden=!!d.soloConsulta;$('weightGroup').hidden=d.pesoMin===null;$('hepaticGroup').hidden=!d.condicion;
  }
- $('drug').addEventListener('input',updateSearch);$('product').addEventListener('change',render);
+ $('drug').addEventListener('input',()=>updateSearch('drug'));
+ ['principle','brand'].forEach(id=>$(id).addEventListener('change',()=>updateSearch(id)));$('product').addEventListener('change',render);
  ['renalState','actualWeight','hepatic','normalized'].forEach(id=>{
   ['input','change'].forEach(event=>$(id).addEventListener(event,resetComparison));
  });
@@ -100,8 +134,9 @@
   if(row){row.classList.add('match');row.setAttribute('aria-current','true');}
  });
  $('reset').addEventListener('click',()=>{
-  ['age','sex','weight','creat','drug'].forEach(id=>$(id).value='');
+  ['age','sex','weight','creat','drug','principle','brand'].forEach(id=>$(id).value='');
   invalidate();$('formula').textContent='Introduce los datos para realizar el cálculo.';
   updateSearch();$('age').focus();
  });
+ updateSearch();
 })();
