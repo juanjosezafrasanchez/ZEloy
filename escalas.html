@@ -140,6 +140,63 @@ button.secondary{background:#e8eef5;color:#26384d}
 <p class="muted">Referencia: <a href="https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026" target="_blank" rel="noopener">Surviving Sepsis Campaign 2026</a>.</p>
 </section>
 
+
+<section class="card">
+<h2>6. CURB-65 — Gravedad de neumonía adquirida en la comunidad</h2>
+<p class="muted">Escala de mortalidad a 30 días para adultos con neumonía adquirida en la comunidad. NICE recomienda CURB-65 en el ámbito hospitalario; en atención primaria se utiliza CRB-65, que no incluye urea.</p>
+<div class="grid">
+<label class="item"><input type="checkbox" id="c_conf">Confusión nueva (desorientación o AMT ≤8) (+1)</label>
+<div class="field"><label for="c_urea">Urea sérica (mmol/L)</label><input id="c_urea" type="number" min="0" max="100" step="0.1" placeholder="mmol/L"></div>
+<div class="field"><label for="c_rr">Frecuencia respiratoria (rpm)</label><input id="c_rr" type="number" min="1" max="100" placeholder="rpm"></div>
+<div class="field"><label for="c_sbp">Presión arterial sistólica (mmHg)</label><input id="c_sbp" type="number" min="30" max="300" placeholder="mmHg"></div>
+<div class="field"><label for="c_dbp">Presión arterial diastólica (mmHg)</label><input id="c_dbp" type="number" min="10" max="200" placeholder="mmHg"></div>
+<div class="field"><label for="c_age">Edad (años)</label><input id="c_age" type="number" min="18" max="120" placeholder="años"></div>
+</div>
+<button id="calcCurb" type="button">Calcular CURB-65</button><button id="resetCurb" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite"><div class="muted">Puntuación CURB-65</div><div class="result" id="curbScore">—</div><strong id="curbAdvice">Completa todos los datos para calcular.</strong><p class="muted" id="curbDetail"></p></div>
+<p class="muted">Interpretación NICE: 0–1 bajo riesgo (&lt;3 %); 2 riesgo intermedio (3–15 %); 3–5 alto riesgo (&gt;15 %). Son estimaciones poblacionales de mortalidad a 30 días, no probabilidades individuales ni criterios automáticos de alta/ingreso. Integrar comorbilidad, oxigenación, estabilidad, situación funcional y juicio clínico. No utilizar CURB-65 para otras infecciones.</p>
+<p class="muted">Referencia: <a href="https://www.nice.org.uk/guidance/ng250" target="_blank" rel="noopener">NICE NG250 (2025), recomendaciones 1.2.1 y 1.2.7</a> · <a href="https://www.nice.org.uk/guidance/qs110/resources/pneumonia-in-adults-pdf-75545291391685" target="_blank" rel="noopener">NICE QS110, criterios y estratificación</a>.</p>
+</section>
+<section class="card">
+<h2>7. Wells de TEP — Probabilidad clínica de embolia pulmonar</h2>
+<p class="muted">Versión de dos niveles utilizada por NICE: TEP probable si puntuación &gt;4; TEP improbable si ≤4. Introduce los hallazgos clínicos evaluados.</p>
+<div class="grid">
+<label class="item"><input type="checkbox" id="w_dvt">Signos clínicos de TVP (hinchazón de pierna y dolor a la palpación del sistema venoso profundo) (+3)</label>
+<label class="item"><input type="checkbox" id="w_alt">TEP es más probable que un diagnóstico alternativo (+3)</label>
+<label class="item"><input type="checkbox" id="w_hr">Frecuencia cardiaca &gt;100 lpm (+1,5)</label>
+<label class="item"><input type="checkbox" id="w_immob">Inmovilización ≥3 días o cirugía en las últimas 4 semanas (+1,5)</label>
+<label class="item"><input type="checkbox" id="w_prev">TVP o TEP previo (+1,5)</label>
+<label class="item"><input type="checkbox" id="w_hemo">Hemoptisis (+1)</label>
+<label class="item"><input type="checkbox" id="w_cancer">Neoplasia activa: tratamiento en curso, en los últimos 6 meses o paliativo (+1)</label>
+</div>
+<button id="calcWells" type="button">Calcular Wells TEP</button><button id="resetWells" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite"><div class="muted">Puntuación Wells TEP</div><div class="result" id="wellsScore">—</div><strong id="wellsAdvice">Completa la valoración para calcular.</strong><p class="muted" id="wellsDetail"></p></div>
+<div class="notice"><strong>Conducta orientativa según NICE NG158:</strong> TEP probable (&gt;4): avanzar a imagen urgente (habitualmente angio-TC pulmonar; valorar alternativas si procede). TEP improbable (≤4): determinar dímero D, con ajuste por edad cuando corresponda. Si la prueba indicada no puede realizarse inmediatamente, seguir el protocolo de anticoagulación terapéutica provisional y evaluación urgente. La puntuación no diagnostica ni excluye por sí sola TEP y no sustituye el algoritmo diagnóstico completo.</div>
+<p class="muted">Referencia: <a href="https://www.nice.org.uk/guidance/ng158" target="_blank" rel="noopener">NICE NG158 — enfermedad tromboembólica venosa, diagnóstico y manejo</a> · <a href="https://www.nice.org.uk/guidance/ng158/resources/visual-summary-pdf-11193380893" target="_blank" rel="noopener">Resumen visual del algoritmo de TEP</a>.</p>
+</section>
+<section class="card">
+<h2>8. Glasgow-Blatchford (GBS) — Hemorragia digestiva alta</h2>
+<p class="muted">Estratifica el riesgo de necesitar intervención (transfusión, tratamiento endoscópico o cirugía) en pacientes con hemorragia digestiva alta antes de la endoscopia. Introduce urea en mmol/L y hemoglobina en g/dL.</p>
+<div class="grid">
+<div class="field"><label for="g_urea">Urea sérica (mmol/L)</label><input id="g_urea" type="number" min="0" max="100" step="0.1" placeholder="mmol/L"></div>
+<div class="field"><label for="g_hb">Hemoglobina (g/dL)</label><input id="g_hb" type="number" min="0" max="30" step="0.1" placeholder="g/dL"></div>
+<div class="field"><label for="g_sex">Sexo para umbrales de hemoglobina</label><select id="g_sex"><option value="">Seleccionar…</option><option value="m">Varón</option><option value="f">Mujer</option></select></div>
+<div class="field"><label for="g_sbp">Presión arterial sistólica (mmHg)</label><input id="g_sbp" type="number" min="20" max="300" placeholder="mmHg"></div>
+<div class="field"><label for="g_hr">Frecuencia cardiaca (lpm)</label><input id="g_hr" type="number" min="20" max="250" placeholder="lpm"></div>
+</div>
+<h3>Otros factores</h3>
+<div class="grid">
+<label class="item"><input type="checkbox" id="g_melena">Melena (+1)</label>
+<label class="item"><input type="checkbox" id="g_syncope">Síncope (+2)</label>
+<label class="item"><input type="checkbox" id="g_liver">Enfermedad hepática (+2)</label>
+<label class="item"><input type="checkbox" id="g_hf">Insuficiencia cardiaca (+2)</label>
+</div>
+<button id="calcGbs" type="button">Calcular Glasgow-Blatchford</button><button id="resetGbs" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite"><div class="muted">Puntuación GBS</div><div class="result" id="gbsScore">—</div><strong id="gbsAdvice">Completa todos los datos para calcular.</strong><p class="muted" id="gbsDetail"></p></div>
+<div class="notice">GBS 0–1 identifica un grupo de muy bajo riesgo que puede ser candidato a manejo ambulatorio con endoscopia precoz, <strong>solo si</strong> la valoración clínica confirma estabilidad y no existen otros motivos de ingreso ni barreras para seguimiento. Una puntuación &gt;1 no determina por sí sola el destino ni la urgencia individual: aplicar el protocolo de hemorragia digestiva alta y valoración endoscópica. No sustituye la reanimación ni la evaluación hemodinámica.</div>
+<p class="muted">Referencia: <a href="https://handbook.ggcmedicines.org.uk/guidelines/gastrointestinal-system/glasgow-blatchford-score/" target="_blank" rel="noopener">GGC Medicines — tabla Glasgow-Blatchford</a> · <a href="https://www.esge.com/assets/downloads/pdfs/guidelines/2015_s_0034_1393172.pdf" target="_blank" rel="noopener">ESGE — guía de hemorragia digestiva alta no varicosa (tabla GBS)</a>.</p>
+</section>
+
 <section class="card"><div class="notice"><strong>Importante:</strong> estas escalas son ayudas de estratificación, no decisiones terapéuticas automáticas. Valora el contexto clínico, la estabilidad, las preferencias del paciente y los protocolos vigentes. No sustituyen la evaluación médica.</div></section>
 </main>
 <script>
@@ -192,5 +249,37 @@ $('calcNews').addEventListener('click',()=>{
  $('newsDetail').textContent='Revisar también si cualquier parámetro individual puntúa 3 (requiere revisión urgente). Total incluye '+(oxygen?'oxígeno suplementario (+2).':'aire ambiente (0 por oxígeno).')+' NEWS2 es una alerta de deterioro, no un diagnóstico de sepsis.';
 });
 $('resetNews').addEventListener('click',()=>{['n_rr','n_spo2','n_sbp','n_hr','n_temp'].forEach(id=>$(id).value='');$('n_conscious').value='';$('n_o2').value='';$('n_scale').value='1';$('newsScore').textContent='—';$('newsAdvice').textContent='Introduce todos los parámetros para calcular.';$('newsDetail').textContent='';});
+
+
+$('calcCurb').addEventListener('click',()=>{
+ const ids=['c_urea','c_rr','c_sbp','c_dbp','c_age'];if(ids.some(id=>$(id).value==='')){$('curbScore').textContent='—';$('curbAdvice').textContent='Completa todos los datos; no se consideran los ausentes como normales.';$('curbDetail').textContent='';return;}
+ const u=Number($('c_urea').value),rr=Number($('c_rr').value),sbp=Number($('c_sbp').value),dbp=Number($('c_dbp').value),age=Number($('c_age').value);
+ if(![u,rr,sbp,dbp,age].every(Number.isFinite)||u<0||rr<=0||sbp<=0||dbp<=0||age<18||age>120){$('curbScore').textContent='—';$('curbAdvice').textContent='Revisa los valores introducidos.';$('curbDetail').textContent='';return;}
+ const parts=[$('c_conf').checked,u>7,rr>=30,sbp<90||dbp<=60,age>=65];const score=parts.filter(Boolean).length;
+ $('curbScore').textContent=score+' / 5';$('curbAdvice').textContent=score<=1?'Bajo riesgo (0–1).':score===2?'Riesgo intermedio (2).':'Alto riesgo (3–5).';
+ $('curbDetail').textContent='Criterios positivos: '+parts.map((v,i)=>v?['confusión','urea >7 mmol/L','FR ≥30/min','PAS <90 o PAD ≤60 mmHg','edad ≥65 años'][i]:null).filter(Boolean).join(', ')+'. Mortalidad estimada a 30 días según grupo NICE: '+(score<=1?'<3 %':score===2?'3–15 %':'>15 %')+'.';
+});
+$('resetCurb').addEventListener('click',()=>{['c_conf'].forEach(id=>$(id).checked=false);['c_urea','c_rr','c_sbp','c_dbp','c_age'].forEach(id=>$(id).value='');$('curbScore').textContent='—';$('curbAdvice').textContent='Completa todos los datos para calcular.';$('curbDetail').textContent='';});
+$('calcWells').addEventListener('click',()=>{
+ const pts=[['w_dvt',3],['w_alt',3],['w_hr',1.5],['w_immob',1.5],['w_prev',1.5],['w_hemo',1],['w_cancer',1]];const score=pts.reduce((s,p)=>s+($(p[0]).checked?p[1]:0),0);
+ $('wellsScore').textContent=score+' puntos';$('wellsAdvice').textContent=score>4?'TEP PROBABLE (>4 puntos). Seguir rama de imagen urgente del algoritmo.':'TEP IMPROBABLE (≤4 puntos). Seguir rama de dímero D del algoritmo.';
+ $('wellsDetail').textContent='Puntos por criterio: '+pts.filter(p=>$(p[0]).checked).map(p=>p[1]).join(' + ')+(pts.some(p=>$(p[0]).checked)?' = ':'')+score+'. La valoración clínica y el algoritmo diagnóstico completo siguen siendo imprescindibles.';
+});
+$('resetWells').addEventListener('click',()=>{['w_dvt','w_alt','w_hr','w_immob','w_prev','w_hemo','w_cancer'].forEach(id=>$(id).checked=false);$('wellsScore').textContent='—';$('wellsAdvice').textContent='Completa la valoración para calcular.';$('wellsDetail').textContent='';});
+$('calcGbs').addEventListener('click',()=>{
+ const ids=['g_urea','g_hb','g_sbp','g_hr'];if(ids.some(id=>$(id).value==='')||$('g_sex').value===''){$('gbsScore').textContent='—';$('gbsAdvice').textContent='Completa todos los datos; no se consideran los ausentes como normales.';$('gbsDetail').textContent='';return;}
+ const u=Number($('g_urea').value),hb=Number($('g_hb').value),sbp=Number($('g_sbp').value),hr=Number($('g_hr').value),sex=$('g_sex').value;
+ if(![u,hb,sbp,hr].every(Number.isFinite)||u<0||hb<=0||sbp<=0||hr<=0){$('gbsScore').textContent='—';$('gbsAdvice').textContent='Revisa los valores introducidos.';$('gbsDetail').textContent='';return;}
+ let score=0;const parts=[];
+ const add=(name,p)=>{if(p){score+=p;parts.push(name+' (+'+p+')');}};
+ add('urea',u>=25?6:u>=10?4:u>=8?3:u>=6.5?2:0);
+ let hp=0;if(sex==='m')hp=hb<10?6:hb<12?3:hb<13?1:0;else hp=hb<10?6:hb<12?1:0;add('hemoglobina',hp);
+ add('PAS',sbp<90?3:sbp<100?2:sbp<110?1:0);
+ add('pulso',hr>=100?1:0);
+ add('melena',$('g_melena').checked?1:0);add('síncope',$('g_syncope').checked?2:0);add('enfermedad hepática',$('g_liver').checked?2:0);add('insuficiencia cardiaca',$('g_hf').checked?2:0);
+ $('gbsScore').textContent=score+' puntos';$('gbsAdvice').textContent=score<=1?'GBS 0–1: muy bajo riesgo; posible manejo ambulatorio si se cumplen condiciones clínicas y organizativas.':'GBS >1: no cumple el umbral de muy bajo riesgo para manejo ambulatorio basado en GBS.';
+ $('gbsDetail').textContent='Factores que suman puntos: '+(parts.length?parts.join(', '):'ninguno')+'. Puntuación calculada con urea en mmol/L y Hb en g/dL.';
+});
+$('resetGbs').addEventListener('click',()=>{['g_urea','g_hb','g_sbp','g_hr'].forEach(id=>$(id).value='');$('g_sex').value='';['g_melena','g_syncope','g_liver','g_hf'].forEach(id=>$(id).checked=false);$('gbsScore').textContent='—';$('gbsAdvice').textContent='Completa todos los datos para calcular.';$('gbsDetail').textContent='';});
 
 </script></body></html>
