@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f6fa"><title>Escalas clínicas | MedUrg ZEloy</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#17202a;background:#f3f6fa}
+*{box-sizing:border-box}body{margin:0}main{max-width:950px;margin:0 auto;padding:18px 12px}
+h1{font-size:25px;margin:0 0 5px}.sub{color:#667085;font-size:14px;margin-bottom:16px}
+.card{background:#fff;border:1px solid #e1e7ef;border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 8px}h3{font-size:15px;margin:16px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label.item{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.4;padding:8px 0;border-bottom:1px solid #edf0f4}
+input[type=checkbox],input[type=radio]{margin-top:3px;accent-color:#1d5e9e}
+input[type=number],select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
+.field label{display:block;font-weight:650;font-size:13px;margin-bottom:5px}
+button{border:0;border-radius:9px;background:#1d5e9e;color:#fff;font-weight:700;padding:11px 15px;font-size:14px;cursor:pointer;margin:12px 8px 0 0}
+button.secondary{background:#e8eef5;color:#26384d}
+.result{font-size:29px;font-weight:800;color:#164e80;margin:7px 0}
+.muted{color:#667085;font-size:13px;line-height:1.5}
+.notice{background:#fff8e8;border:1px solid #f1d59a;border-radius:10px;padding:12px;color:#684b13;font-size:13px;line-height:1.5}
+.output{background:#f4f8fc;border-radius:10px;padding:12px;margin-top:12px}
+.hidden{display:none}a{color:#145c9e}
+@media(max-width:600px){.grid{grid-template-columns:1fr}main{padding:14px 9px}}
+</style></head><body><main>
+<h1>Escalas clínicas</h1><div class="sub">Calculadoras de apoyo a la valoración clínica</div>
+<section class="card">
+<h2>1. FINE / PSI — Neumonía adquirida en la comunidad</h2>
+<p class="muted">Pneumonia Severity Index (PSI). Introduce las variables disponibles. La puntuación y la clase de riesgo se calculan con los criterios clásicos de Fine.</p>
+<div class="grid">
+<div class="field"><label for="age">Edad (años)</label><input id="age" type="number" min="18" max="120" placeholder="Edad"></div>
+<div class="field"><label>Sexo para la puntuación original</label><select id="sex"><option value="m">Varón</option><option value="f">Mujer (edad −10)</option></select></div>
+</div>
+<h3>Antecedentes y residencia</h3>
+<div class="grid">
+<label class="item"><input type="checkbox" id="nursing">Residencia sociosanitaria (+10)</label>
+<label class="item"><input type="checkbox" id="cancer">Enfermedad neoplásica (+30)</label>
+<label class="item"><input type="checkbox" id="liver">Enfermedad hepática (+20)</label>
+<label class="item"><input type="checkbox" id="chf">Insuficiencia cardiaca (+10)</label>
+<label class="item"><input type="checkbox" id="cva">Enfermedad cerebrovascular (+10)</label>
+<label class="item"><input type="checkbox" id="renal">Enfermedad renal (+10)</label>
+</div>
+<h3>Exploración y constantes</h3>
+<div class="grid">
+<label class="item"><input type="checkbox" id="mental">Alteración del estado mental (+20)</label>
+<label class="item"><input type="checkbox" id="rr">Frecuencia respiratoria ≥30/min (+20)</label>
+<label class="item"><input type="checkbox" id="sbp">Presión arterial sistólica <90 mmHg (+20)</label>
+<label class="item"><input type="checkbox" id="temp">Temperatura <35 °C o ≥40 °C (+15)</label>
+<label class="item"><input type="checkbox" id="pulse">Pulso ≥125/min (+10)</label>
+<label class="item"><input type="checkbox" id="effusion">Derrame pleural (+10)</label>
+</div>
+<h3>Analítica / gasometría</h3>
+<div class="grid">
+<label class="item"><input type="checkbox" id="ph">pH arterial <7,35 (+30)</label>
+<label class="item"><input type="checkbox" id="bun">Urea nitrogenada (BUN) ≥30 mg/dL (+20)</label>
+<label class="item"><input type="checkbox" id="na">Sodio <130 mmol/L (+20)</label>
+<label class="item"><input type="checkbox" id="glucose">Glucosa ≥250 mg/dL (+10)</label>
+<label class="item"><input type="checkbox" id="hct">Hematocrito <30 % (+10)</label>
+<label class="item"><input type="checkbox" id="pao2">PaO₂ <60 mmHg o saturación O₂ <90 % (+10)</label>
+</div>
+<button id="calcPsi" type="button">Calcular FINE / PSI</button><button id="resetPsi" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite"><div class="muted">Puntuación total</div><div class="result" id="psiScore">—</div><strong id="psiClass">Completa los datos para calcular.</strong><p class="muted" id="psiAdvice"></p></div>
+<p class="muted">La clase I requiere aplicar el algoritmo original de identificación de pacientes de muy bajo riesgo; no debe asignarse únicamente por tener una suma baja. Esta calculadora usa la suma de puntos para clases II–V. Si no se dispone de una variable, no la marques como negativa: completa la valoración antes de interpretar el resultado.</p>
+<p class="muted">Referencia: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7128950/" target="_blank" rel="noopener">Guía SEPAR de neumonía adquirida en la comunidad (tabla de Fine)</a>.</p>
+</section>
+<section class="card">
+<h2>2. CHA₂DS₂-VASc y CHA₂DS₂-VA — Fibrilación auricular</h2>
+<p class="muted">Calcula ambas puntuaciones. La ESC 2024 recomienda CHA₂DS₂-VA para orientar la decisión de anticoagulación en fibrilación auricular clínica; CHA₂DS₂-VASc se mantiene visible para comparación con recomendaciones y documentación previas.</p>
+<div class="grid">
+<label class="item"><input type="checkbox" id="hf">Insuficiencia cardiaca o disfunción ventricular izquierda (+1)</label>
+<label class="item"><input type="checkbox" id="htn">Hipertensión arterial (+1)</label>
+<label class="item"><input type="checkbox" id="dm">Diabetes mellitus (+1)</label>
+<label class="item"><input type="checkbox" id="stroke">Ictus, AIT o tromboembolismo arterial previo (+2)</label>
+<label class="item"><input type="checkbox" id="vascular">Enfermedad vascular: infarto, arteriopatía periférica o placa aórtica (+1)</label>
+</div>
+<h3>Edad</h3>
+<div class="grid">
+<label class="item"><input type="radio" name="ageaf" value="0" checked>Menor de 65 años (0)</label>
+<label class="item"><input type="radio" name="ageaf" value="1">65–74 años (+1)</label>
+<label class="item"><input type="radio" name="ageaf" value="2">75 años o más (+2)</label>
+</div>
+<label class="item"><input type="checkbox" id="female">Sexo femenino (+1 en CHA₂DS₂-VASc; no puntúa en CHA₂DS₂-VA)</label>
+<button id="calcAf" type="button">Calcular puntuaciones</button><button id="resetAf" class="secondary" type="button">Limpiar escala</button>
+<div class="output" aria-live="polite">
+<div class="muted">CHA₂DS₂-VASc</div><div class="result" id="vascScore">—</div>
+<div class="muted">CHA₂DS₂-VA</div><div class="result" id="vaScore">—</div>
+<strong id="afAdvice">Completa los datos para calcular.</strong>
+<p class="muted" id="afDetail"></p>
+</div>
+<div class="notice"><strong>Interpretación ESC 2024:</strong> CHA₂DS₂-VA ≥2: anticoagulación oral recomendada en pacientes con FA clínica; puntuación 1: debe considerarse según valoración individual. La puntuación no sustituye la decisión clínica ni evalúa por sí sola el riesgo hemorrágico, las contraindicaciones, las preferencias del paciente o situaciones especiales. No indica anticoagulación en ausencia de fibrilación auricular clínica.</div>
+<p class="muted">Referencia: <a href="https://academic.oup.com/eurheartj/article/45/36/3314/7738779" target="_blank" rel="noopener">Guía ESC 2024 de fibrilación auricular</a>.</p>
+</section>
+<section class="card"><div class="notice"><strong>Importante:</strong> estas escalas son ayudas de estratificación, no decisiones terapéuticas automáticas. Valora el contexto clínico, la estabilidad, las preferencias del paciente y los protocolos vigentes. No sustituyen la evaluación médica.</div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const psiWeights={nursing:10,cancer:30,liver:20,chf:10,cva:10,renal:10,mental:20,rr:20,sbp:20,temp:15,pulse:10,effusion:10,ph:30,bun:20,na:20,glucose:10,hct:10,pao2:10};
+$('calcPsi').addEventListener('click',()=>{
+ const raw=$('age').value,age=Number(raw);
+ if(!raw||!Number.isInteger(age)||age<18||age>120){$('psiScore').textContent='—';$('psiClass').textContent='Introduce una edad válida (18–120 años).';$('psiAdvice').textContent='';return;}
+ let score=age-($('sex').value==='f'?10:0);
+ Object.entries(psiWeights).forEach(([id,w])=>{if($(id).checked)score+=w;});
+ const lowRisk=age<50&&!['cancer','liver','chf','cva','renal'].some(id=>$(id).checked)&&!Object.keys(psiWeights).some(id=>$(id).checked);
+ let cls,advice;
+ if(lowRisk){cls='Clase I (criterio clínico de bajo riesgo; confirmar algoritmo original)';advice='No interpretar la suma aislada como sustituto del algoritmo PSI completo.';}
+ else if(score<=70){cls='Clase II (≤70 puntos)';advice='Riesgo bajo. Valorar tratamiento ambulatorio si la situación clínica y social lo permiten.';}
+ else if(score<=90){cls='Clase III (71–90 puntos)';advice='Riesgo intermedio. Considerar observación o valoración individualizada.';}
+ else if(score<=130){cls='Clase IV (91–130 puntos)';advice='Riesgo alto. Generalmente requiere valoración hospitalaria.';}
+ else{cls='Clase V (>130 puntos)';advice='Riesgo muy alto. Requiere valoración hospitalaria y nivel asistencial según situación clínica.';}
+ $('psiScore').textContent=score+' puntos';$('psiClass').textContent=cls;$('psiAdvice').textContent=advice;
+});
+$('resetPsi').addEventListener('click',()=>{document.querySelectorAll('#age,#sex').forEach(x=>x.value=x.id==='sex'?'m':'');document.querySelectorAll('#nursing,#cancer,#liver,#chf,#cva,#renal,#mental,#rr,#sbp,#temp,#pulse,#effusion,#ph,#bun,#na,#glucose,#hct,#pao2').forEach(x=>x.checked=false);$('psiScore').textContent='—';$('psiClass').textContent='Completa los datos para calcular.';$('psiAdvice').textContent='';});
+$('calcAf').addEventListener('click',()=>{
+ let va=0;['hf','htn','dm','vascular'].forEach(id=>{if($(id).checked)va+=1;});if($('stroke').checked)va+=2;
+ const age=Number(document.querySelector('input[name="ageaf"]:checked').value);va+=age;
+ const vasc=va+($('female').checked?1:0);
+ $('vaScore').textContent=va+' puntos';$('vascScore').textContent=vasc+' puntos';
+ $('afAdvice').textContent=va>=2?'CHA₂DS₂-VA ≥2: la ESC 2024 recomienda anticoagulación oral en FA clínica, salvo contraindicación.':va===1?'CHA₂DS₂-VA =1: considerar anticoagulación tras valoración individual.':'CHA₂DS₂-VA =0: no alcanza el umbral ESC de riesgo para indicar anticoagulación por esta escala.';
+ $('afDetail').textContent='La puntuación CHA₂DS₂-VA excluye el sexo femenino. Revisar periódicamente el riesgo y comprobar criterios específicos de cada anticoagulante si se decide tratar.';
+});
+$('resetAf').addEventListener('click',()=>{['hf','htn','dm','stroke','vascular','female'].forEach(id=>$(id).checked=false);document.querySelector('input[name="ageaf"][value="0"]').checked=true;$('vaScore').textContent='—';$('vascScore').textContent='—';$('afAdvice').textContent='Completa los datos para calcular.';$('afDetail').textContent='';});
+</script></body></html>
